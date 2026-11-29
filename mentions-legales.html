@@ -5,59 +5,103 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mentions Légales | SIMULATEUR—AUTO.COM</title>
   <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#07090E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <style>
-    :root { --bg: #060608; --card: #0E0E13; --line: rgba(255,255,255,0.09); --text: #F5F5F7; --muted: #9393A0; --accent: #FF5A1F; }
+    :root {
+      --bg: #07090E; --card-top: rgba(19, 26, 40, 0.88); --card-bot: rgba(10, 14, 23, 0.96);
+      --line: rgba(212, 180, 131, 0.16); --line-subtle: rgba(255, 255, 255, 0.065);
+      --text: #F3F1EC; --muted: #8E99AC; --accent: #D4B483; --accent-bright: #F2E4CC;
+      --orb-1: rgba(212, 180, 131, 0.08); --orb-2: rgba(127, 166, 201, 0.07);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: "Inter", sans-serif; line-height: 1.7; padding: 48px 20px 80px; }
+    body {
+      background:
+        radial-gradient(60vw 40vh at 85% 8%, var(--orb-1), transparent 65%),
+        radial-gradient(50vw 45vh at 10% 80%, var(--orb-2), transparent 68%),
+        var(--bg);
+      color: var(--text); font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.72; padding: 48px 20px 84px; min-height: 100vh; -webkit-font-smoothing: antialiased;
+    }
     .wrap { max-width: 820px; margin: 0 auto; }
-    .back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; margin-bottom: 32px; border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; }
-    .back:hover { color: var(--text); border-color: var(--accent); }
-    .kicker { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-    h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; margin-bottom: 28px; }
-    .block { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; margin-bottom: 18px; }
-    h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; margin-bottom: 10px; color: var(--text); }
+    .back {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--muted);
+      text-decoration: none; font-family: "JetBrains Mono", monospace; font-size: 0.76rem;
+      margin-bottom: 34px; border: 1px solid var(--line); background: rgba(13, 17, 26, 0.7);
+      padding: 9px 16px; border-radius: 999px; transition: all 0.2s ease;
+    }
+    .back:hover { color: var(--accent-bright); border-color: var(--accent); }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 5vw, 3.2rem); letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 30px; }
+    .serif-accent { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--accent-bright); font-size: 1.08em; }
+    .block {
+      background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+      border: 1px solid var(--line-subtle); border-radius: 20px; padding: 26px 28px; margin-bottom: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.12rem; margin-bottom: 10px; color: var(--accent-bright); }
     p { color: var(--muted); font-size: 0.93rem; margin-bottom: 10px; }
     p:last-child { margin-bottom: 0; }
     strong { color: var(--text); font-weight: 600; }
-    a.inline { color: var(--accent); text-decoration: none; }
-    a.inline:hover { text-decoration: underline; }
-    .foot { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); }
+    a.inline { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+    a.inline:hover { color: var(--accent-bright); border-color: var(--accent-bright); }
+    .foot { margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--line-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <main class="wrap">
     <a href="./index.html" class="back">← Retour au simulateur</a>
     <div class="kicker">Informations Réglementaires</div>
-    <h1>Mentions légales</h1>
+    <h1>Mentions <span class="serif-accent">légales</span></h1>
+
     <section class="block">
       <h2>1. Éditeur du site</h2>
-      <p>Le site <strong>simulateur-auto.com</strong> est édité à titre indépendant par : <strong>[À COMPLÉTER : Nom et Prénom]</strong>.</p>
-      <p>Contact : <strong>[À COMPLÉTER : contact@simulateur-auto.com]</strong>.</p>
-      <p>Directeur de la publication : <strong>[À COMPLÉTER : Nom et Prénom]</strong>.</p>
+      <p>Le site <strong>simulateur-auto.com</strong> est édité à titre indépendant par : <strong>Ewan Draye</strong>.</p>
+      <p>Directeur de la publication : <strong>Ewan Draye</strong>.</p>
+      <p>Contact éditorial et demandes légales : <a class="inline" href="mailto:ewandraye8@gmail.com"><strong>ewandraye8@gmail.com</strong></a>.</p>
     </section>
+
     <section class="block">
       <h2>2. Hébergement</h2>
-      <p>Hébergement assuré via <strong>Cloudflare Pages</strong> (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA / Cloudflare France SAS, 6 place de la Madeleine, 75008 Paris, France).</p>
+      <p>Le site est hébergé et diffusé via <strong>Cloudflare Pages</strong>, service exploité par <strong>Cloudflare, Inc.</strong>, 101 Townsend St, San Francisco, CA 94107, États-Unis (représentation UE : Cloudflare France SAS, 6 place de la Madeleine, 75008 Paris, France).</p>
     </section>
+
     <section class="block">
       <h2>3. Caractère indicatif des simulations</h2>
-      <p>Les calculs présentés sur <strong>simulateur-auto.com</strong> (coût mensuel, coût au km, décote, duel 8 ans, LOA, carte grise, rentabilité d'un détour station) sont fournis à titre purement informatif et ne constituent ni une offre contractuelle ni un conseil financier officiel.</p>
+      <p>Les calculs présentés sur <strong>simulateur-auto.com</strong> (coût mensuel, coût au kilomètre, décote, comparaison 8 ans, LOA, carte grise et rentabilité d'un détour station) sont fournis à titre purement informatif et pédagogique.</p>
+      <p>Ils ne constituent ni une offre contractuelle, ni un conseil financier ou fiscal officiel. L'éditeur ne saurait être tenu responsable des écarts constatés lors d'une souscription réelle auprès d'un concessionnaire, d'un assureur ou de l'ANTS.</p>
     </section>
+
     <section class="block">
       <h2>4. Affiliation Amazon & Google AdSense</h2>
-      <p><strong>simulateur-auto.com</strong> participe au Programme Partenaires d'Amazon EU : en tant que Partenaire Amazon, l'éditeur réalise un bénéfice sur les achats remplissant les conditions requises, sans surcoût pour l'utilisateur. Le site diffuse également des annonces via <strong>Google AdSense</strong> pour financer son hébergement et son accès gratuit.</p>
+      <p><strong>simulateur-auto.com</strong> participe au Programme Partenaires d'Amazon EU : en tant que Partenaire Amazon, l'éditeur réalise un bénéfice sur les achats remplissant les conditions requises, sans aucun surcoût pour l'utilisateur.</p>
+      <p>Le site diffuse également des annonces publicitaires via <strong>Google AdSense</strong> afin de financer son hébergement et son accès gratuit.</p>
     </section>
+
     <section class="block">
       <h2>5. Propriété intellectuelle</h2>
-      <p>Les contenus originaux présents sur <strong>simulateur-auto.com</strong> sont protégés par le droit d'auteur. Les marques et modèles automobiles cités demeurent la propriété exclusive de leurs constructeurs respectifs.</p>
+      <p>Les contenus originaux présents sur <strong>simulateur-auto.com</strong> (textes, interface, code source, logo et médias) sont protégés par le droit d'auteur. Les marques et noms de véhicules cités demeurent la propriété exclusive de leurs constructeurs respectifs.</p>
     </section>
+
     <div class="foot">
-      <span>SIMULATEUR—AUTO.COM · 2027</span>
+      <span style="font-family:'Space Grotesk',sans-serif;letter-spacing:0.06em;color:var(--accent-bright);">SIMULATEUR—AUTO.COM · EWAN DRAYE</span>
       <a href="./confidentialite.html" class="inline">Politique de confidentialité & Cookies →</a>
     </div>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = document.documentElement, tl = gsap.timeline({ repeat: -1 });
+      [
+        { "--bg": "#050B08", "--accent": "#D6B87C", "--accent-bright": "#F0E0B9", "--orb-1": "rgba(214,184,124,0.09)", "--orb-2": "rgba(38,122,86,0.12)" },
+        { "--bg": "#060811", "--accent": "#9AB8D9", "--accent-bright": "#DFECFA", "--orb-1": "rgba(154,184,217,0.1)", "--orb-2": "rgba(92,118,204,0.11)" },
+        { "--bg": "#0C070B", "--accent": "#D89C8A", "--accent-bright": "#F4D9D0", "--orb-1": "rgba(216,156,138,0.1)", "--orb-2": "rgba(148,88,132,0.1)" },
+        { "--bg": "#07090E", "--accent": "#D4B483", "--accent-bright": "#F2E4CC", "--orb-1": "rgba(212,180,131,0.08)", "--orb-2": "rgba(127,166,201,0.07)" }
+      ].forEach(v => tl.to(r, { ...v, duration: 7, ease: "sine.inOut" }));
+    });
+  </script>
 </body>
 </html>
