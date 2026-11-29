@@ -2,1548 +2,2612 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulateur Auto 2027 — Calculez le vrai coût de votre voiture</title>
-  <meta name="description" content="Simulateur automobile indépendant : coût réel mensuel, choc salaire, carte grise & malus, comparateur Cash vs LOA et prix des stations par département." />
-  <link rel="canonical" href="https://simulateur-auto.com/" />
-  <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#F8FAFC" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SIMULATEUR—AUTO | Le vrai coût de votre voiture en 2027</title>
+  <meta name="description" content="Calculez le coût réel au kilomètre de votre voiture en 2027, vos heures travaillées par mois, votre carte grise, un duel sur 8 ans et la rentabilité d'un détour carburant." />
+  <meta name="theme-color" content="#070709" />
+  <meta property="og:title" content="SIMULATEUR—AUTO | Le vrai coût de votre voiture en 2027" />
+  <meta property="og:description" content="Carburant, assurance, entretien, décote et heures de salaire : découvrez ce que votre voiture vous coûte réellement chaque mois." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://simulateur-auto.com" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
   <style>
     :root {
-      --bg: #F6F7F9;
-      --surface: #FFFFFF;
-      --surface-soft: #F1F5F9;
-      --ink: #0F172A;
-      --ink-soft: #475569;
-      --muted: #64748B;
-      --accent: #2563EB;
-      --accent-dark: #1D4ED8;
-      --accent-soft: #EFF6FF;
-      --emerald: #059669;
-      --emerald-soft: #ECFDF5;
-      --amber: #D97706;
-      --amber-soft: #FFFBEB;
-      --border: #E2E8F0;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 12px 32px -4px rgba(15, 23, 42, 0.07), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.12);
+      --bg: #070709;
+      --bg-elevated: #0E0E12;
+      --bg-card: #121217;
+      --bg-hover: #18181F;
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text: #F4F4F6;
+      --text-muted: #93939E;
+      --text-dim: #62626D;
+      --accent: #FF5A1F;        /* Polestar Safety Orange / Editorial Amber */
+      --accent-soft: rgba(255, 90, 31, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #F59E0B;
+      --danger: #EF4444;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --container: 1280px;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
       background: var(--bg);
-      color: var(--ink);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.55;
+      color: var(--text);
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: auto;
     }
 
-    /* Halo subtil animé en arrière-plan du hero */
-    .hero-bg {
-      position: relative;
-      background: radial-gradient(120% 100% at 50% 0%, #EEF2FF 0%, #F6F7F9 70%);
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
+    body {
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.5;
     }
-    .hero-glow {
-      position: absolute;
-      width: 600px; height: 600px;
-      top: -280px; left: 50%;
-      transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
+
+    /* Grain subtil d'agence */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
       pointer-events: none;
-      animation: breathe 8s ease-in-out infinite alternate;
-    }
-    @keyframes breathe {
-      0% { transform: translateX(-50%) scale(0.95); opacity: 0.7; }
-      100% { transform: translateX(-50%) scale(1.12); opacity: 1; }
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Navigation flottante épurée */
-    nav {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+    /* Preloader Curtain */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #050507;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px clamp(20px, 4vw, 48px);
     }
-    .nav-inner {
-      max-width: 1120px; margin: 0 auto; padding: 14px 24px;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    .preloader-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
-    .logo {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 1.12rem; color: var(--ink);
-      text-decoration: none; letter-spacing: -0.03em;
+    .preloader-center {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
     }
-    .logo-mark {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: var(--ink); color: #fff;
-      display: grid; place-items: center; font-size: 0.9rem;
+    .preloader-num {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 11vw, 8.5rem);
+      font-weight: 700;
+      line-height: 0.88;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
     }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .preloader-bar-wrap {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 16px;
+    }
+    .preloader-bar {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      padding: 18px clamp(16px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(7, 7, 9, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      display: inline-block;
+      box-shadow: 0 0 14px rgba(255, 90, 31, 0.65);
+    }
+    .brand-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      border: 1px solid var(--line-strong);
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
     .nav-links a {
-      color: var(--ink-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600;
-      transition: color 0.2s;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
     }
-    .nav-links a:hover { color: var(--accent); }
-    @media (max-width: 760px) { .nav-links { display: none; } }
+    .nav-links a:hover { color: var(--text); }
 
-    .sound-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 700; color: var(--ink-soft);
-      cursor: pointer; transition: all 0.2s;
+    .fuel-ticker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      border-radius: 999px;
     }
-    .sound-pill:hover { border-color: var(--ink); color: var(--ink); }
-    .sound-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); transition: 0.2s; }
-    .sound-pill.off .sound-dot { background: #CBD5E1; }
-
-    /* Hero */
-    .hero {
-      max-width: 1120px; margin: 0 auto; padding: 52px 24px 44px;
-      text-align: center; position: relative; z-index: 1;
-    }
-    .live-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 600; color: var(--ink-soft);
-      box-shadow: var(--shadow-sm); margin-bottom: 20px;
-      animation: slideDown 0.5s ease-out;
-    }
+    .fuel-ticker span strong { color: var(--text); font-weight: 600; }
     .live-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
       animation: pulse 2s infinite;
     }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.25); }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* HERO VIDEO SECTION */
+    .hero-wrap {
+      position: relative;
+      height: 100svh;
+      min-height: 640px;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
     }
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 75% 28%, #1d1410 0%, #0b0b10 48%, #050507 100%);
+      will-change: transform, border-radius;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.1);
+      filter: brightness(0.62) contrast(1.08) saturate(0.95);
+      will-change: transform;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 7, 9, 0.75) 0%, rgba(7, 7, 9, 0.25) 38%, rgba(7, 7, 9, 0.72) 78%, rgba(7, 7, 9, 0.98) 100%),
+        radial-gradient(circle at 20% 80%, rgba(255, 90, 31, 0.14), transparent 50%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: var(--container);
+      height: 100%;
+      margin: 0 auto;
+      padding: 112px clamp(20px, 4vw, 48px) 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero-kicker::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--accent);
     }
 
-    h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
-      font-weight: 800; letter-spacing: -0.04em; line-height: 1.08;
-      margin: 0 auto 16px; max-width: 780px; color: var(--ink);
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 6.8vw, 6.1rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      max-width: 16ch;
+      margin-bottom: 28px;
     }
-    h1 span {
-      background: linear-gradient(135deg, #2563EB, #0EA5E9);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      max-width: 600px; margin: 0 auto; color: var(--ink-soft); font-size: 1.05rem;
-    }
-
-    /* Conteneur Principal App */
-    .main-wrap {
-      max-width: 1120px; margin: -20px auto 60px; padding: 0 24px; position: relative; z-index: 5;
-    }
-
-    /* Barre d'onglets fluide (Pilule glissante) */
-    .tabs-bar {
-      display: flex; gap: 6px; padding: 6px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; box-shadow: var(--shadow-sm);
-      margin-bottom: 24px; overflow-x: auto;
-    }
-    .tab-btn {
-      flex: 1; min-width: max-content;
-      padding: 11px 16px; border: none; border-radius: 10px;
-      background: transparent; color: var(--ink-soft);
-      font-family: inherit; font-size: 0.88rem; font-weight: 700;
-      cursor: pointer; transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .tab-btn:hover { color: var(--ink); background: var(--surface-soft); }
-    .tab-btn.active {
-      background: var(--ink); color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
-    }
-
-    /* Panneaux d'onglets avec animation d'entrée */
-    .tab-panel { display: none; }
-    .tab-panel.active {
+    .line-mask {
       display: block;
-      animation: panelFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      padding-bottom: 0.06em;
     }
-    @keyframes panelFade {
+    .line-inner {
+      display: block;
+      will-change: transform;
+    }
+    .text-muted-hero { color: rgba(244, 244, 246, 0.52); }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      flex-wrap: wrap;
+    }
+    .hero-lead {
+      max-width: 48ch;
+      font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+      color: rgba(244, 244, 246, 0.78);
+      line-height: 1.55;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--text);
+      color: #070709;
+      border: none;
+      padding: 16px 28px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+      will-change: transform;
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      padding: 15px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Global Sections */
+    .section {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: clamp(72px, 9vw, 128px) clamp(16px, 4vw, 48px);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      max-width: 18ch;
+    }
+    .section-desc {
+      max-width: 44ch;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Spotlight Cards */
+    .card {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(480px circle at var(--mx, -400px) var(--my, -400px), rgba(255, 255, 255, 0.055), transparent 45%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .card:hover::before { opacity: 1; }
+    .card:hover { border-color: var(--line-strong); }
+
+    /* CONFIGURATOR LAYOUT */
+    .config-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .controls-panel {
+      padding: clamp(22px, 3vw, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 10px; }
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .field-label {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+    .field-value {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Searchable Model Picker */
+    .search-box {
+      position: relative;
+    }
+    .input-dark {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      padding: 15px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-dark:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #14141A;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      max-height: 260px;
+      overflow-y: auto;
+      z-index: 40;
+      display: none;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
+    }
+    .search-results.open { display: block; }
+    .search-item {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.88rem;
+      transition: background 0.15s ease;
+    }
+    .search-item:hover { background: rgba(255, 255, 255, 0.06); }
+    .search-item-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill-btn:hover { border-color: var(--line-strong); color: var(--text); }
+    .pill-btn.active {
+      background: var(--text);
+      color: #070709;
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Selected Car Spec Strip */
+    .car-spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+    .spec-cell span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+    .spec-cell strong {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    /* Custom Precision Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(0, 0, 0, 0.6);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+      background: var(--accent);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 3px solid var(--bg);
+      cursor: pointer;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      gap: 4px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .seg-btn.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    select.input-dark {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2393939E' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+    }
+
+    /* RESULTS TELEMETRY PANEL */
+    .results-panel {
+      padding: clamp(22px, 3vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: sticky;
+      top: 90px;
+    }
+    .res-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .res-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .res-hero-num {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.8vw, 4.7rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .res-hero-unit {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .saving-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .saving-pill.visible { display: inline-flex; }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .kpi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+    .kpi-box span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .kpi-box strong {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Shock Salary & Mirror Benchmark */
+    .shock-box {
+      background: linear-gradient(135deg, rgba(255, 90, 31, 0.1), rgba(255, 90, 31, 0.02));
+      border: 1px solid rgba(255, 90, 31, 0.28);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .shock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+    .shock-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .mirror-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(7, 7, 9, 0.6);
+    }
+    .mirror-badge.good { color: var(--emerald); border-color: rgba(16, 185, 129, 0.4); }
+    .mirror-badge.warn { color: var(--amber); border-color: rgba(245, 158, 11, 0.4); }
+    .shock-text {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .shock-text strong { color: #FFFFFF; font-weight: 700; }
+    .work-bar-track {
+      margin-top: 12px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .work-bar-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--accent), #FF8A4C);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Breakdown Bar */
+    .breakdown-bar {
+      display: flex;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .bd-seg { height: 100%; transition: width 0.45s ease; }
+    .bd-fuel { background: var(--accent); }
+    .bd-ins { background: #E4E4E7; }
+    .bd-maint { background: #71717A; }
+    .bd-dep { background: #3F3F46; }
+
+    .bd-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      margin-top: 12px;
+    }
+    .bd-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .bd-left { display: flex; align-items: center; gap: 8px; color: var(--text-muted); }
+    .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+    .bd-val { font-family: var(--font-mono); font-weight: 600; font-size: 0.84rem; }
+
+    /* Mechanical Truth Alert */
+    .mech-alert {
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 15px 16px;
+    }
+    .mech-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .mech-body {
+      font-size: 0.86rem;
+      color: rgba(244, 244, 246, 0.86);
+      line-height: 1.48;
+    }
+
+    /* 1-Click Alternative Banner & Story Export */
+    .alt-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(16, 185, 129, 0.07);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      border-radius: var(--radius-sm);
+      flex-wrap: wrap;
+    }
+    .alt-text { font-size: 0.84rem; color: var(--text); }
+    .alt-text strong { color: var(--emerald); }
+    .alt-btn {
+      background: transparent;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--emerald);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .alt-btn:hover { background: var(--emerald); color: #050507; }
+
+    .result-footer-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-ghost {
+      flex: 1;
+      min-width: 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--text); }
+
+    /* OPTIMIZATION SWITCHES (NON-AGGRESSIVE AMAZON) */
+    .opt-section {
+      padding-top: 20px;
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .opt-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .opt-card.active {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.07) 0%, var(--bg-elevated) 100%);
+    }
+    .opt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .opt-impact {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .opt-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .opt-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Tactile Switch */
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--text);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .opt-card.active .switch {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+    .opt-card.active .switch::after {
+      transform: translateX(20px);
+      background: #050507;
+    }
+
+    /* Product Drawer (Revealed ONLY when switched ON) */
+    .opt-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .opt-card.active .opt-drawer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .opt-drawer-inner {
+      overflow: hidden;
+    }
+    .opt-product {
+      margin-top: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-roi {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 10px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .opt-ref-name {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .opt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 4px;
+      width: fit-content;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .opt-link:hover {
+      color: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .transparency-bar {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .transparency-bar strong { color: var(--text); font-weight: 600; }
+
+    /* ADVANCED TOOLS SUITE */
+    .tools-nav {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tools-nav::-webkit-scrollbar { display: none; }
+    .tool-tab {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text-muted);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tool-tab:hover { color: var(--text); border-color: var(--line-strong); }
+    .tool-tab.active {
+      background: var(--text);
+      color: #070709;
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .tool-pane { display: none; }
+    .tool-pane.active { display: block; animation: fadeSlide 0.35s ease; }
+    @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Carte App Principale */
-    .app-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: var(--shadow-md);
+    .tool-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
-    @media (max-width: 700px) { .app-card { padding: 20px; } }
+    .tool-card { padding: clamp(22px, 3vw, 32px); }
 
-    .cockpit-grid {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: start;
+    .duel-bar-wrap {
+      margin: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    @media (max-width: 900px) { .cockpit-grid { grid-template-columns: 1fr; gap: 28px; } }
-
-    /* Recherche & Modèles rapides */
-    .search-box { position: relative; margin-bottom: 14px; }
-    .search-input {
-      width: 100%; padding: 14px 16px;
-      border: 1.5px solid var(--border); border-radius: 12px;
-      background: var(--bg); color: var(--ink);
-      font-family: inherit; font-size: 0.95rem; font-weight: 500;
-      transition: all 0.2s;
+    .duel-row-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
     }
-    .search-input:focus {
-      outline: none; border-color: var(--accent); background: var(--surface);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
-    }
-    .search-dropdown {
-      position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 50;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; box-shadow: var(--shadow-lg);
-      max-height: 260px; overflow-y: auto; display: none;
-    }
-    .search-row {
-      padding: 11px 16px; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--surface-soft); cursor: pointer; font-size: 0.9rem;
-      transition: background 0.15s;
-    }
-    .search-row:hover { background: var(--accent-soft); }
-    .search-row span { color: var(--muted); font-size: 0.8rem; }
-
-    .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .chip {
-      padding: 7px 13px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--ink-soft); font-family: inherit; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; transition: all 0.2s; text-decoration: none;
-    }
-    .chip:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-1px); }
-    .chip.active {
-      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
-    }
-
-    /* Champs & Curseurs */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    @media (max-width: 780px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
-
-    .field { margin-bottom: 20px; }
-    .field-top {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
-    }
-    label { font-size: 0.84rem; font-weight: 600; color: var(--ink-soft); }
-    .badge-val {
-      font-size: 0.84rem; font-weight: 700; color: var(--accent);
-      background: var(--accent-soft); padding: 3px 10px; border-radius: 6px;
-    }
-
-    input[type="number"], select {
-      width: 100%; padding: 11px 14px;
-      border: 1.5px solid var(--border); border-radius: 10px;
-      background: var(--surface); color: var(--ink);
-      font-family: inherit; font-size: 0.95rem; font-weight: 600;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    input[type="number"]:focus, select:focus {
-      outline: none; border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none; width: 100%; height: 6px;
-      background: #E2E8F0; border-radius: 999px; margin-top: 10px; cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
-      background: var(--surface); border: 4px solid var(--accent);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
-      cursor: pointer; transition: transform 0.15s;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.18); }
-
-    /* Carte Résultat Droite (Contraste sombre élégant façon carte bancaire) */
-    .summary-card {
-      background: linear-gradient(160deg, #0F172A 0%, #1E293B 100%);
-      color: #FFFFFF;
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
+    .duel-track {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
       overflow: hidden;
     }
-    .summary-card::before {
-      content: ""; position: absolute; top: -60px; right: -60px;
-      width: 200px; height: 200px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
-      pointer-events: none;
-    }
-    .sum-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
-    }
-    .sum-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94A3B8; font-weight: 700; }
-    .grade-badge {
-      background: rgba(16, 185, 129, 0.18); color: #34D399;
-      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    .duel-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hero-price {
-      font-size: clamp(2.8rem, 4.5vw, 3.6rem);
-      font-weight: 800; letter-spacing: -0.04em; line-height: 1.05;
-      margin: 4px 0 18px; font-variant-numeric: tabular-nums;
+    .verdict-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-strong);
     }
-    .hero-price small { font-size: 1rem; font-weight: 500; color: #94A3B8; }
-
-    /* Barre de répartition animée */
-    .progress-track {
-      height: 8px; background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px; overflow: hidden; display: flex; margin-bottom: 10px;
-    }
-    .progress-energy {
-      background: #38BDF8; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .progress-fixed {
-      background: #818CF8; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .progress-legend {
-      display: flex; justify-content: space-between; font-size: 0.8rem; color: #CBD5E1; margin-bottom: 20px;
+    .verdict-big {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      font-weight: 700;
+      margin: 4px 0 6px;
     }
 
-    /* Encart Choc Salaire */
-    .salary-alert {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px; padding: 14px 16px; margin-bottom: 20px;
-    }
-    .salary-alert-title { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: #FBBF24; font-weight: 700; }
-    .salary-alert-main { font-size: 1.25rem; font-weight: 800; margin: 3px 0; }
-    .salary-alert-sub { font-size: 0.82rem; color: #CBD5E1; }
-
-    /* Boutons d'action & affiliation */
-    .cta-primary {
-      display: block; width: 100%; text-align: center;
-      background: #38BDF8; color: #0F172A;
-      font-weight: 800; font-size: 0.92rem; padding: 14px 18px;
-      border-radius: 11px; text-decoration: none; border: none; cursor: pointer;
-      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
-    }
-    .cta-primary:hover {
-      background: #7DD3FC; transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.3);
-    }
-    .cta-secondary {
-      display: block; width: 100%; text-align: center; margin-top: 10px;
-      background: rgba(255, 255, 255, 0.1); color: #FFFFFF;
-      font-weight: 700; font-size: 0.88rem; padding: 12px 16px;
-      border-radius: 11px; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.15);
-      transition: all 0.2s;
-    }
-    .cta-secondary:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
-
-    .mini-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;
-    }
-    .btn-mini {
-      background: transparent; border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #CBD5E1; padding: 9px; border-radius: 9px;
-      font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-      transition: 0.2s;
-    }
-    .btn-mini:hover { border-color: #fff; color: #fff; }
-
-    /* Radar stations local */
-    .local-radar {
-      margin-top: 20px; padding: 16px; border-radius: 12px;
-      background: var(--bg); border: 1px solid var(--border);
-    }
-    .station-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 12px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 9px; margin-top: 8px; font-size: 0.85rem;
-      transition: transform 0.15s;
-    }
-    .station-row:hover { transform: translateX(3px); border-color: var(--accent); }
-    .station-price { font-weight: 800; color: var(--emerald); font-size: 0.95rem; white-space: nowrap; }
-
-    /* Boîtes de stats pour les autres onglets */
-    .metric-box {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .metric-box:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .metric-box span { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    .metric-box strong { font-size: 1.55rem; font-weight: 800; color: var(--ink); }
-
-    .verdict-pill {
-      margin-top: 18px; padding: 15px 18px; border-radius: 12px;
-      background: var(--emerald-soft); border: 1px solid #A7F3D0;
-      color: #065F46; font-weight: 700; font-size: 0.92rem;
-    }
-
-    .btn-action {
-      background: var(--ink); color: #fff; border: none;
-      padding: 12px 20px; border-radius: 10px; font-family: inherit;
-      font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: 0.2s;
-    }
-    .btn-action:hover { background: var(--accent); transform: translateY(-1px); }
-
-    /* Graphique Duel 8 ans */
-    .chart-card {
-      margin-top: 20px; background: var(--bg); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
-    }
-    .chart-card svg { width: 100%; height: auto; display: block; }
-
-    /* Section Bannière Économies (Toujours visible sous l'app) */
-    .deals-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px;
-    }
-    @media (max-width: 760px) { .deals-grid { grid-template-columns: 1fr; } }
-    .deal-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 26px; box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .deal-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .deal-tag {
-      display: inline-block; width: fit-content;
-      background: var(--accent-soft); color: var(--accent);
-      font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
-    }
-    .deal-card h3 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 800; }
-    .deal-card p { margin: 0 0 20px; color: var(--ink-soft); font-size: 0.92rem; }
-    .deal-link {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--ink); color: #fff; font-weight: 700; font-size: 0.9rem;
-      padding: 13px 18px; border-radius: 10px; text-decoration: none;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .deal-link:hover { background: var(--accent); transform: translateY(-1px); }
-
-    /* Accès rapide catalogue & départements */
-    .directory-card {
-      margin-top: 28px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 26px;
-    }
-
-    .toast {
-      position: fixed; bottom: 24px; right: 24px; z-index: 60;
-      background: var(--ink); color: #fff; font-weight: 700;
-      padding: 12px 18px; border-radius: 10px; font-size: 0.86rem;
-      box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(14px);
-      pointer-events: none; transition: all 0.25s ease;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
+    /* Footer */
     footer {
-      border-top: 1px solid var(--border); background: var(--surface);
-      padding: 36px 24px; text-align: center; color: var(--muted); font-size: 0.85rem;
+      border-top: 1px solid var(--line);
+      padding: 44px clamp(16px, 4vw, 48px);
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-dim);
     }
-    footer a { color: var(--ink-soft); text-decoration: none; margin: 0 12px; font-weight: 600; }
-    footer a:hover { color: var(--accent); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--text);
+      color: #070709;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 950;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .config-grid, .opt-grid, .tool-grid-2 { grid-template-columns: 1fr; }
+      .results-panel { position: static; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .fuel-ticker { display: none; }
+      .kpi-row { grid-template-columns: 1fr 1fr; }
+      .kpi-row .kpi-box:last-child { grid-column: span 2; }
+      .hero-bottom { gap: 20px; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
   </style>
 </head>
 <body>
-  <div class="toast" id="toast">Action effectuée</div>
+  <div class="noise-overlay" aria-hidden="true"></div>
 
-  <nav>
-    <div class="nav-inner">
-      <a href="/" class="logo">
-        <span class="logo-mark">S</span>
-        <span>SimulateurAuto<span style="color:var(--accent);">.com</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="#app" onclick="switchTab('tab-cockpit')">Budget Réel</a>
-        <a href="#app" onclick="switchTab('tab-cg')">Carte Grise</a>
-        <a href="#app" onclick="switchTab('tab-loa')">Cash vs LOA</a>
-        <a href="/carburant/">96 Départements</a>
-        <a href="/modeles/"><span class="model-count">170+</span> Modèles</a>
-      </div>
-      <button class="sound-pill" id="sound-btn" onclick="toggleSound()">
-        <span class="sound-dot"></span>
-        <span id="sound-txt">Son activé</span>
-      </button>
+  <!-- PRELOADER CURTAIN -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-top">
+      <span>SIMULATEUR—AUTO.COM</span>
+      <span>TÉLÉMÉTRIE BUDGET 2027</span>
     </div>
-  </nav>
-
-  <div class="hero-bg">
-    <div class="hero-glow"></div>
-    <div class="hero">
-      <div class="live-pill">
-        <span class="live-dot"></span>
-        <span id="update-date">Prix officiels des stations synchronisés</span>
+    <div>
+      <div class="preloader-center">
+        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">INITIALISATION DES DONNÉES CARBURANT & DÉPARTEMENTS</span>
+        <div class="preloader-num" id="preloaderNum">00</div>
       </div>
-      <h1>Combien vous coûte <span>vraiment</span> votre voiture chaque mois ?</h1>
-      <p>Calculez votre budget réel au kilomètre avec les prix des stations de votre département, votre carte grise et l'impact en heures travaillées sur votre salaire.</p>
+      <div class="preloader-bar-wrap"><div class="preloader-bar" id="preloaderBar"></div></div>
     </div>
   </div>
 
-  <main class="main-wrap" id="app">
-    <!-- BARRE D'ONGLETS PROPRE (1 seul outil affiché à la fois) -->
-    <div class="tabs-bar" role="tablist">
-      <button class="tab-btn active" data-tab="tab-cockpit" onclick="switchTab('tab-cockpit')">Budget & Choc Salaire</button>
-      <button class="tab-btn" data-tab="tab-cg" onclick="switchTab('tab-cg')">Carte Grise & Malus</button>
-      <button class="tab-btn" data-tab="tab-loa" onclick="switchTab('tab-loa')">Cash vs Crédit vs LOA</button>
-      <button class="tab-btn" data-tab="tab-stations" onclick="switchTab('tab-stations')">Stations & Détour</button>
-      <button class="tab-btn" data-tab="tab-duel" onclick="switchTab('tab-duel')">Duel 8 Ans</button>
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <a href="#" class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-text">Simulateur—Auto</span>
+      <span class="brand-tag">2027</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#configurateur">Coût Réel</a>
+      <a href="#optimisation">Optimiser</a>
+      <a href="#outils">Duel 8 ans</a>
+      <a href="#outils" onclick="switchTool('cg')">Carte Grise</a>
+      <a href="#outils" onclick="switchTool('radar')">Détour Station</a>
+    </nav>
+
+    <div class="fuel-ticker" id="fuelTicker">
+      <span class="live-dot"></span>
+      <span>E10 <strong id="tickE10">1.78€</strong></span>
+      <span>Gazole <strong id="tickGo">1.69€</strong></span>
+      <span>Élec <strong id="tickElec">0.25€</strong></span>
+    </div>
+  </header>
+
+  <!-- HERO VIDEO PLEIN ÉCRAN -->
+  <section class="hero-wrap" id="hero">
+    <div class="hero-frame" id="heroFrame">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata">
+        <source src="./hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-scrim"></div>
+
+      <div class="hero-content">
+        <div class="hero-kicker">Observatoire Indépendant · Édition 2027</div>
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-inner">Votre voiture</span></span>
+          <span class="line-mask"><span class="line-inner">coûte plus que</span></span>
+          <span class="line-mask"><span class="line-inner text-muted-hero">votre plein.</span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-lead">
+            Carburant, assurance, entretien, pneus et décote réelle : découvrez en 10 secondes combien d'heures de votre salaire partent chaque mois dans votre véhicule — et comment récupérer plusieurs centaines d'euros par an.
+          </p>
+          <div class="hero-actions">
+            <a href="#configurateur" class="btn-primary magnetic">
+              <span>Calculer mon coût réel</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a href="#outils" class="btn-secondary">Duel 8 ans & Carte Grise</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01 : CONFIGURATEUR COÛT RÉEL -->
+  <section class="section" id="configurateur">
+    <div class="section-header gs-reveal">
+      <div>
+        <span class="section-index">01 / Configurateur Télémétrique</span>
+        <h2 class="section-title">La vérité au kilomètre.</h2>
+      </div>
+      <p class="section-desc">
+        Sélectionnez votre modèle, ajustez votre kilométrage et votre salaire net. Chaque paramètre recalcule instantanément votre coût complet, vos heures travaillées et le diagnostic mécanique de votre usage.
+      </p>
     </div>
 
-    <!-- ONGLET 1 : COCKPIT PRINCIPAL -->
-    <section id="tab-cockpit" class="tab-panel active">
-      <div class="app-card">
-        <div class="cockpit-grid">
-          <div>
-            <div class="search-box">
-              <input type="text" id="model-search" class="search-input" placeholder="Rechercher votre voiture parmi 170+ modèles (ex : Peugeot 208, Golf 8, Tesla Model 3...)" autocomplete="off" />
-              <div id="search-dropdown" class="search-dropdown"></div>
+    <div class="config-grid">
+      <!-- COLONNE GAUCHE : RÉGLAGES -->
+      <div class="card controls-panel gs-reveal">
+        <div class="field-group">
+          <div class="field-header">
+            <label class="field-label" for="carSearch">Modèle du véhicule</label>
+            <span class="field-label" id="catalogCount">32+ modèles chargés</span>
+          </div>
+          <div class="search-box">
+            <input type="text" id="carSearch" class="input-dark" placeholder="Rechercher une voiture (ex : Peugeot 208, Golf 8, Tesla...)" autocomplete="off" />
+            <div class="search-results" id="searchResults"></div>
+          </div>
+          <div class="pill-row" id="quickFilterRow">
+            <button class="pill-btn active" data-quick="Peugeot 208 1.2 PureTech">208</button>
+            <button class="pill-btn" data-quick="Renault Clio 5 TCe 90">Clio 5</button>
+            <button class="pill-btn" data-quick="Volkswagen Golf 8 1.5 eTSI">Golf 8</button>
+            <button class="pill-btn" data-quick="Dacia Sandero Eco-G">Sandero</button>
+            <button class="pill-btn" data-quick="Tesla Model 3 Propulsion">Model 3</button>
+            <button class="pill-btn" data-quick="Toyota Yaris Hybride 116h">Yaris Hybride</button>
+          </div>
+          <div class="car-spec-strip">
+            <div class="spec-cell">
+              <span>Énergie</span>
+              <strong id="specFuel">Essence</strong>
             </div>
-
-            <div class="chips-row">
-              <button class="chip active" onclick="setPreset(this, 'Peugeot 208', 'E10', 5.4, 1050)">Peugeot 208</button>
-              <button class="chip" onclick="setPreset(this, 'Renault Clio 5', 'Gazole', 4.6, 1120)">Renault Clio 5</button>
-              <button class="chip" onclick="setPreset(this, 'Dacia Sandero', 'E10', 5.6, 920)">Dacia Sandero</button>
-              <button class="chip" onclick="setPreset(this, 'Toyota Yaris Hybride', 'E10', 4.2, 980)">Yaris Hybride</button>
-              <button class="chip" onclick="setPreset(this, 'Tesla Model 3', 'Electrique_kWh', 14.8, 950)">Tesla Model 3</button>
-              <button class="chip" onclick="setPreset(this, 'Volkswagen Golf 8', 'E10', 5.9, 1280)">Golf 8</button>
+            <div class="spec-cell">
+              <span>Conso mixte</span>
+              <strong id="specConso">5.6 L/100</strong>
             </div>
-
-            <div class="grid-2">
-              <div class="field">
-                <div class="field-top"><label>Motorisation</label></div>
-                <select id="fuel">
-                  <option value="Gazole">Diesel (Gazole)</option>
-                  <option value="E10" selected>Essence SP95-E10</option>
-                  <option value="SP98">Essence SP98</option>
-                  <option value="E85">Superéthanol E85</option>
-                  <option value="Electrique_kWh">100 % Électrique (domicile)</option>
-                </select>
-              </div>
-              <div class="field">
-                <div class="field-top"><label>Votre département</label></div>
-                <select id="dept-select">
-                  <option value="FR">Moyenne France entière</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <div class="field-top"><label>Distance parcourue par an</label><span class="badge-val" id="km-pill">15 000 km</span></div>
-              <input type="number" id="km" value="15000" min="1000" max="80000" step="500" />
-              <input type="range" id="km-range" min="2000" max="50000" step="500" value="15000" />
-            </div>
-
-            <div class="field">
-              <div class="field-top"><label>Consommation moyenne (L ou kWh / 100 km)</label><span class="badge-val" id="conso-pill">5.4</span></div>
-              <input type="number" id="conso" value="5.4" min="1" max="30" step="0.1" />
-              <input type="range" id="conso-range" min="3" max="25" step="0.1" value="5.4" />
-            </div>
-
-            <div class="field">
-              <div class="field-top"><label>Assurance + Entretien + Pneus / an (€)</label><span class="badge-val" id="fixed-pill">1 050 €</span></div>
-              <input type="number" id="fixed" value="1050" min="0" max="6000" step="50" />
-              <input type="range" id="fixed-range" min="300" max="3500" step="50" value="1050" />
-            </div>
-
-            <div class="grid-2">
-              <div class="field" style="margin-bottom:0;">
-                <div class="field-top"><label>Crédit / LOA / Décote (€/mois)</label></div>
-                <input type="number" id="finance" value="0" min="0" max="2500" step="10" />
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <div class="field-top"><label>Salaire net mensuel (€)</label></div>
-                <input type="number" id="salary" value="2000" min="500" max="20000" step="50" />
-              </div>
-            </div>
-
-            <div class="local-radar">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <strong style="font-size:0.88rem;" id="radar-title">Stations moins chères : sélectionnez votre département</strong>
-                <a href="/carburant/" id="radar-more" style="font-size:0.82rem;font-weight:700;color:var(--accent);text-decoration:none;">Voir les 96 dépts →</a>
-              </div>
-              <div id="radar-list" style="font-size:0.84rem;color:var(--muted);margin-top:6px;">
-                Choisissez un département ci-dessus pour appliquer les prix locaux en direct et afficher le Top 3 des stations autour de vous.
-              </div>
+            <div class="spec-cell">
+              <span>Valeur neuve/réf</span>
+              <strong id="specPrice">21 500 €</strong>
             </div>
           </div>
+        </div>
 
-          <!-- Carte Résultat Droite -->
-          <div class="summary-card">
-            <div class="sum-header">
-              <span class="sum-label">Budget Réel Total</span>
-              <span class="grade-badge" id="eco-score">B Maîtrisé</span>
+        <div class="field-group">
+          <div class="field-header">
+            <label class="field-label" for="kmSlider">Kilométrage annuel</label>
+            <span class="field-value" id="kmDisplay">15 000 km / an</span>
+          </div>
+          <input type="range" id="kmSlider" min="3000" max="45000" step="500" value="15000" />
+        </div>
+
+        <div class="field-group">
+          <div class="field-header">
+            <label class="field-label" for="salarySlider">Salaire mensuel net</label>
+            <span class="field-value" id="salaryDisplay">2 100 € / mois</span>
+          </div>
+          <input type="range" id="salarySlider" min="1200" max="6500" step="100" value="2100" />
+        </div>
+
+        <div class="field-group">
+          <div class="field-header">
+            <label class="field-label">Profil assurance & zone</label>
+          </div>
+          <div class="segmented" id="profileSeg">
+            <button class="seg-btn" data-profile="eco">Bonus 50 / Rural</button>
+            <button class="seg-btn active" data-profile="std">Standard</button>
+            <button class="seg-btn" data-profile="urban">Jeune / Urbain</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-header">
+            <label class="field-label" for="deptSelect">Département (carburant & fiscalité)</label>
+            <span class="field-label" id="deptRateTag">42.00 €/CV</span>
+          </div>
+          <select id="deptSelect" class="input-dark"></select>
+        </div>
+      </div>
+
+      <!-- COLONNE DROITE : RÉSULTATS LIVE -->
+      <div class="card results-panel gs-reveal">
+        <div class="res-top">
+          <div>
+            <div class="res-label" id="resCarName">PEUGEOT 208 1.2 PURETECH · COÛT RÉEL</div>
+            <div class="res-hero-num">
+              <span id="outMonthly">448</span>
+              <span class="res-hero-unit">€ / mois</span>
             </div>
+          </div>
+          <div class="saving-pill" id="savingPill">
+            <span>↓</span>
+            <span id="savingPillText">-0 €/an optimisés</span>
+          </div>
+        </div>
 
-            <div class="hero-price"><span id="res-month">0 €</span> <small>/ mois</small></div>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <span>Coût au km</span>
+            <strong id="outPerKm">0.36 €</strong>
+          </div>
+          <div class="kpi-box">
+            <span>Total annuel</span>
+            <strong id="outYearly">5 376 €</strong>
+          </div>
+          <div class="kpi-box">
+            <span>Carburant / an</span>
+            <strong id="outFuelYear">1 495 €</strong>
+          </div>
+        </div>
 
-            <div class="progress-track">
-              <div class="progress-energy" id="bar-e" style="width:50%;"></div>
-              <div class="progress-fixed" id="bar-f" style="width:50%;"></div>
+        <!-- CHOC SALAIRE + EFFET MIROIR -->
+        <div class="shock-box">
+          <div class="shock-head">
+            <span class="shock-tag">Choc Salaire · Temps de vie</span>
+            <span class="mirror-badge warn" id="mirrorBadge">+8 % vs moyenne</span>
+          </div>
+          <p class="shock-text" id="shockText">
+            Vous travaillez <strong id="outHours">32.4 h</strong> par mois (soit <strong id="outDays">4.6 jours</strong>) uniquement pour financer cette voiture.
+          </p>
+          <div class="work-bar-track">
+            <div class="work-bar-fill" id="workBarFill"></div>
+          </div>
+        </div>
+
+        <!-- VENTILATION -->
+        <div>
+          <div class="breakdown-bar">
+            <div class="bd-seg bd-fuel" id="barFuel" style="width:28%"></div>
+            <div class="bd-seg bd-ins" id="barIns" style="width:18%"></div>
+            <div class="bd-seg bd-maint" id="barMaint" style="width:16%"></div>
+            <div class="bd-seg bd-dep" id="barDep" style="width:38%"></div>
+          </div>
+          <div class="bd-legend">
+            <div class="bd-item">
+              <span class="bd-left"><i class="dot bd-fuel"></i>Énergie</span>
+              <span class="bd-val" id="bdFuelVal">125 €/m</span>
             </div>
-            <div class="progress-legend">
-              <span>Énergie : <strong id="pct-energy">50%</strong> (<span id="res-energy">0 €</span>/an)</span>
-              <span>Fixes : <strong id="pct-fixed">50%</strong> • <strong id="res-km" style="color:#38BDF8;">0.00 €</strong>/km</span>
+            <div class="bd-item">
+              <span class="bd-left"><i class="dot bd-ins"></i>Assurance</span>
+              <span class="bd-val" id="bdInsVal">68 €/m</span>
             </div>
-
-            <div class="salary-alert">
-              <div class="salary-alert-title">Impact sur votre salaire (100 % privé)</div>
-              <div class="salary-alert-main" id="shock-hours">12.5 h de travail / mois</div>
-              <div class="salary-alert-sub" id="shock-days">Soit 8 % de votre salaire : vous travaillez du 1er au 3 du mois uniquement pour payer la voiture.</div>
+            <div class="bd-item">
+              <span class="bd-left"><i class="dot bd-maint"></i>Entretien & Pneus</span>
+              <span class="bd-val" id="bdMaintVal">62 €/m</span>
             </div>
+            <div class="bd-item">
+              <span class="bd-left"><i class="dot bd-dep"></i>Décote réelle</span>
+              <span class="bd-val" id="bdDepVal">193 €/m</span>
+            </div>
+          </div>
+        </div>
 
-            <a href="#affiliation-assurance" class="cta-primary" rel="nofollow sponsored">Réduire mon assurance auto →</a>
-            <a href="https://link.amazon/B08lUau9Y" target="_blank" rel="nofollow sponsored noopener" class="cta-secondary">Voir les offres pneus & entretien →</a>
+        <!-- VÉRITÉ MÉCANIQUE -->
+        <div class="mech-alert">
+          <div class="mech-title" id="mechTitle">Diagnostic Mécanique · Usage détecté</div>
+          <div class="mech-body" id="mechBody">
+            Chargement de l'analyse mécanique pour votre motorisation et kilométrage...
+          </div>
+        </div>
 
-            <div class="mini-actions">
-              <button class="btn-mini" onclick="downloadStoryCard()">Carte Story PNG</button>
-              <button class="btn-mini" onclick="shareLink()">Partager le lien</button>
+        <!-- COMPARAISON 1-CLIC -->
+        <div class="alt-banner" id="altBanner">
+          <div class="alt-text" id="altText">
+            Sur 15 000 km/an, passer sur une <strong>Toyota Yaris Hybride</strong> vous libère <strong>640 €/an</strong>.
+          </div>
+          <button class="alt-btn" id="altBtn">Comparer en 1 clic →</button>
+        </div>
+
+        <!-- ACTIONS EXPORT -->
+        <div class="result-footer-actions">
+          <button class="btn-ghost" id="btnStory">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Exporter ma Carte Story (9:16)</span>
+          </button>
+          <a href="#optimisation" class="btn-ghost" style="text-decoration:none;">
+            <span>Réduire cette facture ↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02 : INTERRUPTEURS D'OPTIMISATION (MONÉTISATION CHIRURGICALE) -->
+  <section class="section opt-section" id="optimisation">
+    <div class="section-header gs-reveal">
+      <div>
+        <span class="section-index">02 / Leviers d'Économie Directs</span>
+        <h2 class="section-title">Et si vous optimisiez ?</h2>
+      </div>
+      <p class="section-desc">
+        Activez un interrupteur pour voir son impact immédiat sur votre facture annuelle ci-dessus. L'équipement correspondant n'apparaît que si vous testez le levier.
+      </p>
+    </div>
+
+    <div class="opt-grid">
+      <!-- SWITCH 1 : COMPRESSEUR -->
+      <div class="card opt-card gs-reveal" data-opt="pneus" id="optCardPneus">
+        <div class="opt-top">
+          <div>
+            <span class="opt-impact" id="optSavePneus">-89 € / an estimés</span>
+            <h3 class="opt-title">Pression pneus optimale (-5 % conso)</h3>
+            <p class="opt-desc">Des pneus sous-gonflés de 0,4 bar augmentent la résistance au roulement, votre consommation et l'usure prématurée des flancs.</p>
+          </div>
+          <button class="switch" type="button" aria-label="Activer l'optimisation pression pneus"></button>
+        </div>
+
+        <div class="opt-drawer">
+          <div class="opt-drawer-inner">
+            <div class="opt-product">
+              <span class="opt-roi" id="roiPneus">Rentabilisé en 5 mois de carburant</span>
+              <div class="opt-ref-name">Outil utilisé pour ce calcul : <strong>Mini-compresseur numérique sans fil (~39 €)</strong></div>
+              <a href="#" id="linkPneus" target="_blank" rel="sponsored noopener noreferrer" class="opt-link">Voir la référence retenue →</a>
             </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ONGLET 2 : CARTE GRISE & MALUS -->
-    <section id="tab-cg" class="tab-panel">
-      <div class="app-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
-          <h2 style="margin:0;font-size:1.35rem;font-weight:800;">Simulateur Carte Grise & Malus Écologique 2027</h2>
-          <span class="badge-val" id="cg-region-pill">Tarif régional auto</span>
+      <!-- SWITCH 2 : VALISE OBD2 -->
+      <div class="card opt-card gs-reveal" data-opt="obd2" id="optCardObd2">
+        <div class="opt-top">
+          <div>
+            <span class="opt-impact">-90 € / diagnostic évité</span>
+            <h3 class="opt-title">Lire un voyant moteur soi-même</h3>
+            <p class="opt-desc">Un simple passage valise en concession coûte entre 75 € et 110 € avant même de savoir s'il s'agit d'un capteur mineur ou d'une vraie panne.</p>
+          </div>
+          <button class="switch" type="button" aria-label="Activer l'optimisation diagnostic OBD2"></button>
         </div>
 
-        <div class="grid-4">
-          <div>
-            <label>Puissance fiscale (CV)</label>
-            <input type="number" id="cg-cv" value="6" min="1" max="50" step="1" style="margin-top:6px;" />
+        <div class="opt-drawer">
+          <div class="opt-drawer-inner">
+            <div class="opt-product">
+              <span class="opt-roi">Rentabilisé dès le 1er voyant affiché</span>
+              <div class="opt-ref-name">Outil utilisé pour ce calcul : <strong>Lecteur diagnostic OBD2 Bluetooth (~24 €)</strong></div>
+              <a href="#" id="linkObd2" target="_blank" rel="sponsored noopener noreferrer" class="opt-link">Voir la référence retenue →</a>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <!-- SWITCH 3 : BOOSTER BATTERIE -->
+      <div class="card opt-card gs-reveal" data-opt="booster" id="optCardBooster">
+        <div class="opt-top">
           <div>
-            <label>Âge du véhicule</label>
-            <select id="cg-age" style="margin-top:6px;">
-              <option value="neuf">Neuf (0 km)</option>
-              <option value="moins10" selected>Occasion < 10 ans</option>
-              <option value="plus10">Occasion > 10 ans (-50 %)</option>
+            <span class="opt-impact">-150 € de dépannage couvert</span>
+            <h3 class="opt-title">Zéro dépannage batterie / galère</h3>
+            <p class="opt-desc">Les trajets courts et le froid tuent les batteries 12V sans prévenir. Un dépannage hors franchise dépasse vite 150 € sur place.</p>
+          </div>
+          <button class="switch" type="button" aria-label="Activer l'optimisation booster batterie"></button>
+        </div>
+
+        <div class="opt-drawer">
+          <div class="opt-drawer-inner">
+            <div class="opt-product">
+              <span class="opt-roi">1 seul usage = ~95 € économisés net</span>
+              <div class="opt-ref-name">Outil utilisé pour ce calcul : <strong>Booster de batterie lithium compact (~55 €)</strong></div>
+              <a href="#" id="linkBooster" target="_blank" rel="sponsored noopener noreferrer" class="opt-link">Voir la référence retenue →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transparency-bar gs-reveal">
+      <div>
+        <strong>Transparence totale :</strong> Simulateur 100 % gratuit, zéro pop-up, zéro revente de votre numéro. Les liens matériel sont affiliés Amazon : même prix pour vous, cela finance simplement l'hébergement et la mise à jour des prix stations.
+      </div>
+      <div style="font-family:var(--font-mono);color:var(--text);">
+        Économie active : <strong id="totalOptSummary" style="color:var(--emerald);">0 € / an</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03 : OUTILS EXPERTS (DUEL 8 ANS, LOA VS CASH, CARTE GRISE, RADAR DÉTOUR) -->
+  <section class="section" id="outils">
+    <div class="section-header gs-reveal">
+      <div>
+        <span class="section-index">03 / Suite d'Arbitrage Financier</span>
+        <h2 class="section-title">Tranchez avec des chiffres froids.</h2>
+      </div>
+      <p class="section-desc">
+        Comparez deux modèles sur 8 ans, vérifiez si une LOA vous piège, calculez votre carte grise dans votre département ou testez la rentabilité réelle d'un détour station.
+      </p>
+    </div>
+
+    <div class="tools-nav gs-reveal" role="tablist">
+      <button class="tool-tab active" data-tool="duel" onclick="switchTool('duel')">Duel 8 Ans</button>
+      <button class="tool-tab" data-tool="loa" onclick="switchTool('loa')">LOA vs Achat Cash</button>
+      <button class="tool-tab" data-tool="cg" onclick="switchTool('cg')">Carte Grise 2027 (96 Dépts)</button>
+      <button class="tool-tab" data-tool="radar" onclick="switchTool('radar')">Radar Détour Station</button>
+    </div>
+
+    <!-- PANE 1 : DUEL 8 ANS -->
+    <div class="tool-pane active" id="pane-duel">
+      <div class="tool-grid-2">
+        <div class="card tool-card">
+          <div class="field-group" style="margin-bottom:20px;">
+            <label class="field-label" for="duelCarA">Véhicule A (Votre sélection)</label>
+            <select id="duelCarA" class="input-dark"></select>
+          </div>
+          <div class="field-group" style="margin-bottom:20px;">
+            <label class="field-label" for="duelCarB">Véhicule B (Concurrent)</label>
+            <select id="duelCarB" class="input-dark"></select>
+          </div>
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label" for="duelKm">Kilométrage annuel du duel</label>
+              <span class="field-value" id="duelKmVal">15 000 km/an</span>
+            </div>
+            <input type="range" id="duelKm" min="5000" max="40000" step="1000" value="15000" />
+          </div>
+        </div>
+
+        <div class="card tool-card">
+          <span class="field-label">Coût total cumulé sur 8 ans (Achat net décote + Énergie + Entretien + Assurance)</span>
+          <div class="duel-bar-wrap">
+            <div>
+              <div class="duel-row-label">
+                <strong id="duelNameA">Véhicule A</strong>
+                <span style="font-family:var(--font-mono);" id="duelCostA">0 €</span>
+              </div>
+              <div class="duel-track"><div class="duel-fill" id="duelFillA" style="width:70%;background:var(--accent);"></div></div>
+            </div>
+            <div>
+              <div class="duel-row-label">
+                <strong id="duelNameB">Véhicule B</strong>
+                <span style="font-family:var(--font-mono);" id="duelCostB">0 €</span>
+              </div>
+              <div class="duel-track"><div class="duel-fill" id="duelFillB" style="width:60%;background:var(--emerald);"></div></div>
+            </div>
+          </div>
+          <div class="verdict-box">
+            <span class="field-label">Verdict sur 8 ans</span>
+            <div class="verdict-big" id="duelVerdict">—</div>
+            <p class="opt-desc" id="duelSub">—</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 2 : LOA VS CASH -->
+    <div class="tool-pane" id="pane-loa">
+      <div class="tool-grid-2">
+        <div class="card tool-card" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="field-group">
+            <label class="field-label" for="loaPrice">Prix catalogue du véhicule (€)</label>
+            <input type="number" id="loaPrice" class="input-dark" value="26000" min="5000" max="150000" step="500" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="loaApport">Premier loyer / Apport (€)</label>
+            <input type="number" id="loaApport" class="input-dark" value="3500" min="0" max="50000" step="250" />
+          </div>
+          <div class="tool-grid-2" style="gap:12px;">
+            <div class="field-group">
+              <label class="field-label" for="loaRent">Loyer mensuel (€)</label>
+              <input type="number" id="loaRent" class="input-dark" value="329" min="50" max="3000" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="loaMonths">Durée (mois)</label>
+              <select id="loaMonths" class="input-dark">
+                <option value="24">24 mois</option>
+                <option value="36" selected>36 mois</option>
+                <option value="48">48 mois</option>
+                <option value="60">60 mois</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="loaBuyout">Option d'achat finale estimée (€)</label>
+            <input type="number" id="loaBuyout" class="input-dark" value="14500" min="1000" max="100000" step="500" />
+          </div>
+        </div>
+
+        <div class="card tool-card">
+          <span class="field-label">Analyse LOA (avec ou sans rachat) vs Achat Cash</span>
+          <div class="kpi-row" style="margin-top:16px;grid-template-columns:1fr 1fr;">
+            <div class="kpi-box">
+              <span>Déboursé LOA (sans rachat)</span>
+              <strong id="loaOutNoBuy">0 €</strong>
+            </div>
+            <div class="kpi-box">
+              <span>Coût total LOA + Rachat</span>
+              <strong id="loaOutFull">0 €</strong>
+            </div>
+          </div>
+          <div class="verdict-box">
+            <span class="field-label">Surcoût réel du financement LOA</span>
+            <div class="verdict-big" id="loaDiff" style="color:var(--accent);">+0 €</div>
+            <p class="opt-desc" id="loaAdvice">—</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 3 : CARTE GRISE 2027 -->
+    <div class="tool-pane" id="pane-cg">
+      <div class="tool-grid-2">
+        <div class="card tool-card" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="field-group">
+            <label class="field-label" for="cgDept">Département d'immatriculation</label>
+            <select id="cgDept" class="input-dark"></select>
+          </div>
+          <div class="tool-grid-2" style="gap:12px;">
+            <div class="field-group">
+              <label class="field-label" for="cgCv">Puissance fiscale (CV)</label>
+              <input type="number" id="cgCv" class="input-dark" value="6" min="1" max="50" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="cgAge">Âge du véhicule</label>
+              <select id="cgAge" class="input-dark">
+                <option value="under10" selected>Moins de 10 ans</option>
+                <option value="over10">Plus de 10 ans (-50 %)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cgFuel">Motorisation</label>
+            <select id="cgFuel" class="input-dark">
+              <option value="thermique">Essence / Diesel / Hybride</option>
+              <option value="elec">100 % Électrique (Exonération régionale)</option>
             </select>
           </div>
-          <div>
-            <label>Motorisation</label>
-            <select id="cg-energy" style="margin-top:6px;">
-              <option value="thermique" selected>Essence / Diesel</option>
-              <option value="e85">Superéthanol E85 / Hybride</option>
-              <option value="elec">100 % Électrique</option>
-            </select>
-          </div>
-          <div>
-            <label>CO₂ (g/km - si neuf)</label>
-            <input type="number" id="cg-co2" value="112" min="0" max="300" step="1" style="margin-top:6px;" />
-          </div>
         </div>
 
-        <div class="grid-3" style="margin-top:22px;">
-          <div class="metric-box"><span>Taxe régionale + gestion</span><strong id="cg-taxe">0 €</strong></div>
-          <div class="metric-box"><span>Malus écologique CO₂</span><strong id="cg-malus" style="color:var(--amber);">0 €</strong></div>
-          <div class="metric-box"><span>Total Carte Grise</span><strong id="cg-total" style="color:var(--emerald);">0 €</strong></div>
-        </div>
-
-        <div style="margin-top:20px;">
-          <button class="btn-action" onclick="injectCarteGriseToCockpit()">Lisser ce coût sur 3 ans dans mon budget (+<span id="cg-monthly-add">0</span> €/mois)</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ONGLET 3 : CASH VS CREDIT VS LOA -->
-    <section id="tab-loa" class="tab-panel">
-      <div class="app-card">
-        <h2 style="margin:0 0 20px;font-size:1.35rem;font-weight:800;">Comparateur Achat Cash vs Crédit vs LOA (sur 4 ans)</h2>
-
-        <div class="grid-4">
-          <div>
-            <label>Prix du véhicule (€)</label>
-            <input type="number" id="cl-price" value="24000" min="3000" max="150000" step="500" style="margin-top:6px;" />
+        <div class="card tool-card">
+          <span class="field-label">Estimation officielle certificat d'immatriculation</span>
+          <div class="res-hero-num" style="margin:16px 0;">
+            <span id="cgTotal">265.76</span>
+            <span class="res-hero-unit">€ TTC</span>
           </div>
-          <div>
-            <label>Apport initial (€)</label>
-            <input type="number" id="cl-apport" value="3000" min="0" max="80000" step="500" style="margin-top:6px;" />
-          </div>
-          <div>
-            <label>Loyer LOA (€/mois)</label>
-            <input type="number" id="cl-loa-month" value="289" min="50" max="2500" step="5" style="margin-top:6px;" />
-          </div>
-          <div>
-            <label>Revente estimée à 4 ans (€)</label>
-            <input type="number" id="cl-resale" value="13500" min="0" max="100000" step="500" style="margin-top:6px;" />
-          </div>
-        </div>
-
-        <div class="grid-3" style="margin-top:22px;">
-          <div class="metric-box"><span>Coût net Achat Cash (4 ans)</span><strong id="cl-net-cash">0 €</strong></div>
-          <div class="metric-box"><span>Coût net Crédit 48 mois</span><strong id="cl-net-credit">0 €</strong><span id="cl-credit-m" style="margin-top:4px;margin-bottom:0;">— €/mois</span></div>
-          <div class="metric-box"><span>Coût net LOA 48 mois</span><strong id="cl-net-loa">0 €</strong></div>
-        </div>
-
-        <div class="verdict-pill" id="cl-verdict">Calcul en cours...</div>
-      </div>
-    </section>
-
-    <!-- ONGLET 4 : STATIONS & DETOUR -->
-    <section id="tab-stations" class="tab-panel">
-      <div class="app-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
-          <h2 style="margin:0;font-size:1.35rem;font-weight:800;">Top Stations France & Rentabilité d'un détour</h2>
-          <select id="top10-fuel" style="width:auto;padding:8px 14px;">
-            <option value="Gazole" selected>Gazole</option>
-            <option value="E10">SP95-E10</option>
-            <option value="E85">Superéthanol E85</option>
-            <option value="SP98">SP98</option>
-          </select>
-        </div>
-
-        <div class="grid-2" style="align-items:start;">
-          <div class="metric-box">
-            <span style="margin-bottom:10px;">Top 5 stations les moins chères en France aujourd'hui</span>
-            <div id="top10-france-list"></div>
-          </div>
-
-          <div class="metric-box">
-            <span style="margin-bottom:14px;">Est-ce rentable de faire un détour pour payer moins cher ?</span>
-            <div class="grid-2" style="gap:12px;">
-              <div>
-                <label>Détour A/R (km)</label>
-                <input type="number" id="det-km" value="8" min="1" max="80" step="1" style="margin-top:6px;" />
-              </div>
-              <div>
-                <label>Plein (Litres)</label>
-                <input type="number" id="det-liters" value="45" min="10" max="120" step="5" style="margin-top:6px;" />
-              </div>
+          <div class="bd-legend" style="grid-template-columns:1fr;">
+            <div class="bd-item">
+              <span class="bd-left">Taxe régionale (Y1)</span>
+              <span class="bd-val" id="cgY1">252.00 €</span>
             </div>
-            <div style="margin-top:12px;">
-              <label>Écart de prix (€/L — ex: 0.08 = 8 centimes)</label>
-              <input type="number" id="det-diff" value="0.08" min="0.01" max="0.60" step="0.01" style="margin-top:6px;" />
+            <div class="bd-item">
+              <span class="bd-left">Taxe de gestion (Y4)</span>
+              <span class="bd-val">11.00 €</span>
             </div>
-            <div class="verdict-pill" id="det-result" style="margin-top:14px;">Calcul en cours...</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ONGLET 5 : DUEL 8 ANS -->
-    <section id="tab-duel" class="tab-panel">
-      <div class="app-card">
-        <h2 style="margin:0 0 20px;font-size:1.35rem;font-weight:800;">Duel 1v1 : Courbe de rentabilité sur 8 ans (Achat + Usage)</h2>
-
-        <div class="grid-2">
-          <div class="metric-box">
-            <div style="font-weight:800;margin-bottom:12px;color:var(--accent);">Véhicule A</div>
-            <div class="field" style="margin-bottom:12px;">
-              <label>Modèle</label>
-              <select id="d1-model" style="margin-top:4px;"></select>
-            </div>
-            <div class="grid-2" style="gap:10px;">
-              <div><label>Prix d'achat (€)</label><input type="number" id="d1-buy" value="18900" step="500" style="margin-top:4px;" /></div>
-              <div>
-                <label>Énergie</label>
-                <select id="d1-fuel" style="margin-top:4px;">
-                  <option value="E10" selected>SP95-E10</option>
-                  <option value="Gazole">Gazole</option>
-                  <option value="E85">E85</option>
-                  <option value="Electrique_kWh">Électrique</option>
-                  <option value="SP98">SP98</option>
-                </select>
-              </div>
-            </div>
-            <div class="grid-2" style="gap:10px;margin-top:10px;">
-              <div><label>Conso / 100 km</label><input type="number" id="d1-conso" value="5.4" step="0.1" style="margin-top:4px;" /></div>
-              <div><label>Fixes / an (€)</label><input type="number" id="d1-fixed" value="1050" step="50" style="margin-top:4px;" /></div>
+            <div class="bd-item">
+              <span class="bd-left">Redevance d'acheminement (Y5)</span>
+              <span class="bd-val">2.76 €</span>
             </div>
           </div>
-
-          <div class="metric-box">
-            <div style="font-weight:800;margin-bottom:12px;color:var(--emerald);">Véhicule B</div>
-            <div class="field" style="margin-bottom:12px;">
-              <label>Modèle</label>
-              <select id="d2-model" style="margin-top:4px;"></select>
-            </div>
-            <div class="grid-2" style="gap:10px;">
-              <div><label>Prix d'achat (€)</label><input type="number" id="d2-buy" value="27900" step="500" style="margin-top:4px;" /></div>
-              <div>
-                <label>Énergie</label>
-                <select id="d2-fuel" style="margin-top:4px;">
-                  <option value="Electrique_kWh" selected>Électrique</option>
-                  <option value="E10">SP95-E10</option>
-                  <option value="Gazole">Gazole</option>
-                  <option value="E85">E85</option>
-                  <option value="SP98">SP98</option>
-                </select>
-              </div>
-            </div>
-            <div class="grid-2" style="gap:10px;margin-top:10px;">
-              <div><label>Conso / 100 km</label><input type="number" id="d2-conso" value="14.9" step="0.1" style="margin-top:4px;" /></div>
-              <div><label>Fixes / an (€)</label><input type="number" id="d2-fixed" value="860" step="50" style="margin-top:4px;" /></div>
-            </div>
-          </div>
+          <p class="opt-desc" style="margin-top:16px;" id="cgNote">Tarif du cheval fiscal appliqué selon la région sélectionnée (hors malus CO₂ éventuel sur véhicule neuf).</p>
         </div>
-
-        <div class="chart-card">
-          <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-            <span><strong style="color:var(--accent);" id="d1-leg">Véhicule A</strong> : <b id="d1-8y">— €</b> sur 8 ans</span>
-            <span><strong style="color:var(--emerald);" id="d2-leg">Véhicule B</strong> : <b id="d2-8y">— €</b> sur 8 ans</span>
-          </div>
-          <svg id="duel-svg" viewBox="0 0 760 220" preserveAspectRatio="none"></svg>
-        </div>
-
-        <div class="verdict-pill" id="saving-result">Calcul de rentabilité en cours...</div>
-      </div>
-    </section>
-
-    <!-- CARTES D'OPTIMISATION (ASSURANCE & AMAZON) -->
-    <div class="deals-grid">
-      <div class="deal-card">
-        <div>
-          <span class="deal-tag">Économie Frais Fixes</span>
-          <h3>Assurance auto ajustée à votre kilométrage</h3>
-          <p id="dynamic-ins-text">Vos frais fixes représentent une part importante de votre budget. Comparez gratuitement les contrats adaptés à vos kilomètres réels.</p>
-        </div>
-        <a href="#affiliation-assurance" class="deal-link" rel="nofollow sponsored">Comparer mon assurance auto →</a>
-      </div>
-
-      <div class="deal-card">
-        <div>
-          <span class="deal-tag">Entretien & Pneus</span>
-          <h3>Pièces, pneus & accessoires au meilleur prix</h3>
-          <p>Des pneus adaptés réduisent la consommation jusqu'à 8 % et commander vos consommables en ligne évite les marges garage.</p>
-        </div>
-        <a href="https://link.amazon/B08lUau9Y" target="_blank" rel="nofollow sponsored noopener" class="deal-link">Voir les offres entretien & pneus →</a>
       </div>
     </div>
 
-    <!-- ACCES RAPIDE CATALOGUE & DEPARTEMENTS -->
-    <div class="directory-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-        <h3 style="margin:0;font-size:1.05rem;font-weight:800;">Explorer par modèle ou par département</h3>
-        <div style="display:flex;gap:16px;font-size:0.86rem;font-weight:700;">
-          <a href="/carburant/" style="color:var(--emerald);text-decoration:none;">96 Départements →</a>
-          <a href="/modeles/" style="color:var(--accent);text-decoration:none;"><span class="model-count">170+</span> Modèles →</a>
+    <!-- PANE 4 : RADAR DÉTOUR STATION -->
+    <div class="tool-pane" id="pane-radar">
+      <div class="tool-grid-2">
+        <div class="card tool-card" style="display:flex;flex-direction:column;gap:18px;">
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label" for="radDist">Distance du détour (aller-retour)</label>
+              <span class="field-value" id="radDistVal">12 km A/R</span>
+            </div>
+            <input type="range" id="radDist" min="2" max="40" step="1" value="12" />
+          </div>
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label" for="radDiff">Écart de prix à la pompe</label>
+              <span class="field-value" id="radDiffVal">0.08 € / L</span>
+            </div>
+            <input type="range" id="radDiff" min="1" max="30" step="1" value="8" />
+          </div>
+          <div class="field-group">
+            <div class="field-header">
+              <label class="field-label" for="radLitres">Volume du plein</label>
+              <span class="field-value" id="radLitresVal">45 Litres</span>
+            </div>
+            <input type="range" id="radLitres" min="15" max="80" step="5" value="45" />
+          </div>
+        </div>
+
+        <div class="card tool-card">
+          <span class="field-label">Rentabilité nette du détour (carburant + usure véhicule inclus)</span>
+          <div class="verdict-box" style="margin-top:16px;">
+            <span class="field-label" id="radStatusLabel">Bilan net du trajet</span>
+            <div class="verdict-big" id="radNet">+0.00 €</div>
+            <p class="opt-desc" id="radExplain">—</p>
+          </div>
+          <div class="kpi-row" style="margin-top:16px;grid-template-columns:1fr 1fr;">
+            <div class="kpi-box">
+              <span>Économie brute pompe</span>
+              <strong id="radGross">3.60 €</strong>
+            </div>
+            <div class="kpi-box">
+              <span>Coût réel du détour</span>
+              <strong id="radCost">2.88 €</strong>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div class="chips-row" style="margin-bottom:12px;">
-        <a href="/modeles/peugeot-208.html" class="chip">Peugeot 208</a>
-        <a href="/modeles/renault-clio-5.html" class="chip">Renault Clio 5</a>
-        <a href="/modeles/dacia-sandero.html" class="chip">Dacia Sandero</a>
-        <a href="/modeles/tesla-model-3.html" class="chip">Tesla Model 3</a>
-        <a href="/modeles/renault-5-e-tech.html" class="chip">Renault 5 E-Tech</a>
-        <a href="/modeles/peugeot-3008.html" class="chip">Peugeot 3008</a>
-        <a href="/modeles/volkswagen-golf-8.html" class="chip">Golf 8</a>
-        <a href="/modeles/audi-a3.html" class="chip">Audi A3</a>
-        <a href="/modeles/bmw-serie-1.html" class="chip">BMW Série 1</a>
-      </div>
-
-      <div class="chips-row" style="margin-bottom:0;">
-        <a href="/carburant/nord-59.html" class="chip">Nord (59)</a>
-        <a href="/carburant/pas-de-calais-62.html" class="chip">Pas-de-Calais (62)</a>
-        <a href="/carburant/paris-75.html" class="chip">Paris (75)</a>
-        <a href="/carburant/rhone-69.html" class="chip">Rhône (69)</a>
-        <a href="/carburant/bouches-du-rhone-13.html" class="chip">Bouches-du-Rhône (13)</a>
-        <a href="/carburant/gironde-33.html" class="chip">Gironde (33)</a>
-        <a href="/carburant/loire-atlantique-44.html" class="chip">Loire-Atlantique (44)</a>
-      </div>
     </div>
-  </main>
+  </section>
 
   <footer>
-    <div>© 2027 simulateur-auto.com — Outil indépendant actualisé quotidiennement</div>
-    <div style="margin-top:8px;">
-      <a href="/">Accueil</a>
-      <a href="/modeles/">Catalogue</a>
-      <a href="/carburant/">Stations 96 Dépts</a>
-      <a href="/mentions-legales.html">Mentions légales</a>
+    <div>
+      <strong style="color:var(--text);font-family:var(--font-display);letter-spacing:0.06em;">SIMULATEUR—AUTO.COM</strong>
+      <span style="margin-left:10px;">© 2027 · Données indicatives indépendantes.</span>
+    </div>
+    <div class="footer-links">
+      <a href="#configurateur">Configurateur</a>
+      <a href="#optimisation">Transparence Affiliation</a>
+      <a href="#outils">Carte Grise & Duel</a>
     </div>
   </footer>
 
+  <div class="toast" id="toast">Carte Story 9:16 téléchargée</div>
+
   <script>
-    /* Sound Design discret (Web Audio API) */
-    let soundOn = true;
-    let audioCtx = null;
-    let lastTick = 0;
-
-    function playTone(freq = 440, dur = 0.04, vol = 0.04) {
-      if (!soundOn) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + dur);
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur);
-      } catch (e) {}
-    }
-
-    function playTick() {
-      const now = performance.now();
-      if (now - lastTick < 50) return;
-      lastTick = now;
-      playTone(680, 0.02, 0.02);
-    }
-
-    function toggleSound() {
-      soundOn = !soundOn;
-      const btn = document.getElementById('sound-btn');
-      const txt = document.getElementById('sound-txt');
-      btn.classList.toggle('off', !soundOn);
-      txt.textContent = soundOn ? 'Son activé' : 'Son coupé';
-      if (soundOn) playTone(520, 0.05, 0.04);
-    }
-
-    /* Navigation par onglets */
-    function switchTab(tabId) {
-      playTone(420, 0.045, 0.04);
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tabId);
-      });
-      document.querySelectorAll('.tab-panel').forEach(p => {
-        p.classList.toggle('active', p.id === tabId);
-      });
-    }
-
-    let natPrices = { Gazole: 1.68, SP95: 1.79, E10: 1.75, SP98: 1.85, E85: 0.89, Electrique_kWh: 0.2516 };
-    let activePrices = { ...natPrices };
-    let departmentsMap = {};
-    let nationalTop10Map = {};
-    let currentCarLabel = "Peugeot 208";
-    let lastCgMonthly = 0;
-
-    const CV_RATES = {
-      "59": 42, "62": 42, "02": 42, "60": 42, "80": 42,
-      "75": 54.95, "77": 54.95, "78": 54.95, "91": 54.95, "92": 54.95, "93": 54.95, "94": 54.95, "95": 54.95,
-      "69": 43, "01": 43, "07": 43, "26": 43, "38": 43, "42": 43, "73": 43, "74": 43,
-      "13": 51.2, "04": 51.2, "05": 51.2, "06": 51.2, "83": 51.2, "84": 51.2,
-      "33": 45, "24": 45, "40": 45, "47": 45, "64": 45,
-      "31": 47, "09": 47, "11": 47, "12": 47, "30": 47, "32": 47, "34": 47, "46": 47, "48": 47, "65": 47, "66": 47, "81": 47, "82": 47,
-      "44": 51, "49": 51, "53": 51, "72": 51, "85": 51,
-      "35": 55, "22": 55, "29": 55, "56": 55,
-      "76": 46, "14": 46, "27": 46, "50": 46, "61": 46,
-      "67": 48, "68": 48, "54": 48, "55": 48, "57": 48, "88": 48, "08": 48, "10": 48, "51": 48, "52": 48,
-      "2A": 43, "2B": 43
+    /* =========================================================================
+       CONFIGURATION RAPIDE : COLLE TES 3 LIENS COURTS AMAZON SITESTRIPE ICI
+       ========================================================================= */
+    const AMAZON_LINKS = {
+      pneus: "https://www.amazon.fr/s?k=compresseur+pneu+sans+fil+numerique",
+      obd2: "https://www.amazon.fr/s?k=valise+diagnostic+auto+obd2+bluetooth",
+      booster: "https://www.amazon.fr/s?k=booster+batterie+voiture+lithium"
     };
 
-    let allModels = [
-      { brand: "Peugeot", name: "Peugeot 208", fuel: "E10", conso: 5.4, fixed: 1050, cat: "Citadine", buy: 18900 },
-      { brand: "Renault", name: "Renault Clio 5", fuel: "Gazole", conso: 4.6, fixed: 1120, cat: "Citadine", buy: 17900 },
-      { brand: "Renault", name: "Renault 5 E-Tech", fuel: "Electrique_kWh", conso: 14.9, fixed: 860, cat: "Électrique", buy: 27900 },
-      { brand: "Tesla", name: "Tesla Model 3", fuel: "Electrique_kWh", conso: 14.8, fixed: 950, cat: "Électrique", buy: 35900 }
+    const EQUIPMENT_COST = { pneus: 39, obd2: 24, booster: 55 };
+
+    /* =========================================================================
+       DONNÉES DE SECOURS COMPLÈTES (FUSIONNÉES AUTO AVEC TES JSON SI PRÉSENTS)
+       ========================================================================= */
+    const DEFAULT_PRICES = {
+      essence: 1.78,
+      diesel: 1.69,
+      hybride: 1.78,
+      electrique: 0.25, // €/kWh domicile/mixte
+      gpl: 0.99
+    };
+
+    const DEFAULT_MODELS = [
+      { name: "Peugeot 208 1.2 PureTech", fuel: "essence", conso: 5.6, price: 21500, ins: 660, maint: 680, cv: 5, segment: "citadine" },
+      { name: "Peugeot e-208 136ch", fuel: "electrique", conso: 15.8, price: 34100, ins: 640, maint: 430, cv: 4, segment: "citadine" },
+      { name: "Renault Clio 5 TCe 90", fuel: "essence", conso: 5.5, price: 20500, ins: 630, maint: 620, cv: 5, segment: "citadine" },
+      { name: "Renault Clio 5 E-Tech 145", fuel: "hybride", conso: 4.5, price: 24200, ins: 660, maint: 590, cv: 5, segment: "citadine" },
+      { name: "Renault 5 E-Tech 150ch", fuel: "electrique", conso: 15.2, price: 29990, ins: 610, maint: 420, cv: 4, segment: "citadine" },
+      { name: "Dacia Sandero Eco-G 100", fuel: "gpl", conso: 7.0, price: 14900, ins: 510, maint: 490, cv: 5, segment: "citadine" },
+      { name: "Citroën C3 Turbo 100", fuel: "essence", conso: 5.8, price: 16990, ins: 560, maint: 580, cv: 5, segment: "citadine" },
+      { name: "Toyota Yaris Hybride 116h", fuel: "hybride", conso: 4.1, price: 23900, ins: 610, maint: 520, cv: 5, segment: "citadine" },
+      { name: "Volkswagen Polo 1.0 TSI", fuel: "essence", conso: 5.6, price: 23200, ins: 690, maint: 670, cv: 5, segment: "citadine" },
+      { name: "Volkswagen Golf 8 1.5 eTSI", fuel: "essence", conso: 6.1, price: 33900, ins: 840, maint: 820, cv: 7, segment: "compacte" },
+      { name: "Volkswagen Golf 8 2.0 TDI", fuel: "diesel", conso: 4.9, price: 36200, ins: 870, maint: 890, cv: 8, segment: "compacte" },
+      { name: "Peugeot 308 1.5 BlueHDi", fuel: "diesel", conso: 4.8, price: 32800, ins: 810, maint: 840, cv: 7, segment: "compacte" },
+      { name: "Audi A3 Sportback 35 TFSI", fuel: "essence", conso: 6.3, price: 37500, ins: 980, maint: 990, cv: 8, segment: "compacte" },
+      { name: "Mercedes Classe A 180", fuel: "essence", conso: 6.4, price: 38900, ins: 1020, maint: 1050, cv: 7, segment: "compacte" },
+      { name: "BMW Série 1 118i", fuel: "essence", conso: 6.5, price: 36800, ins: 990, maint: 980, cv: 7, segment: "compacte" },
+      { name: "Toyota Corolla Hybride 140h", fuel: "hybride", conso: 4.6, price: 31500, ins: 730, maint: 590, cv: 5, segment: "compacte" },
+      { name: "Renault Mégane E-Tech EV60", fuel: "electrique", conso: 16.5, price: 38500, ins: 760, maint: 460, cv: 5, segment: "compacte" },
+      { name: "Tesla Model 3 Propulsion", fuel: "electrique", conso: 14.5, price: 39990, ins: 890, maint: 440, cv: 6, segment: "berline" },
+      { name: "Tesla Model Y Propulsion", fuel: "electrique", conso: 16.2, price: 44990, ins: 960, maint: 490, cv: 6, segment: "suv" },
+      { name: "Peugeot 2008 Hybrid 136", fuel: "hybride", conso: 5.2, price: 30900, ins: 740, maint: 710, cv: 7, segment: "suv" },
+      { name: "Peugeot 3008 Hybrid 136", fuel: "hybride", conso: 5.7, price: 38490, ins: 850, maint: 810, cv: 7, segment: "suv" },
+      { name: "Renault Captur E-Tech 145", fuel: "hybride", conso: 4.9, price: 29400, ins: 710, maint: 640, cv: 5, segment: "suv" },
+      { name: "Renault Austral E-Tech 200", fuel: "hybride", conso: 5.3, price: 41200, ins: 880, maint: 790, cv: 7, segment: "suv" },
+      { name: "Dacia Duster Hybrid 140", fuel: "hybride", conso: 5.1, price: 26600, ins: 640, maint: 590, cv: 5, segment: "suv" },
+      { name: "Dacia Duster Eco-G 100", fuel: "gpl", conso: 7.8, price: 19990, ins: 580, maint: 540, cv: 6, segment: "suv" },
+      { name: "Toyota Yaris Cross 116h", fuel: "hybride", conso: 4.7, price: 28200, ins: 680, maint: 560, cv: 5, segment: "suv" },
+      { name: "Volkswagen T-Roc 1.5 TSI", fuel: "essence", conso: 6.5, price: 33400, ins: 810, maint: 790, cv: 8, segment: "suv" },
+      { name: "Hyundai Tucson Hybrid 215", fuel: "hybride", conso: 6.0, price: 40500, ins: 870, maint: 760, cv: 9, segment: "suv" },
+      { name: "BMW X1 sDrive18i", fuel: "essence", conso: 6.9, price: 44800, ins: 1080, maint: 1090, cv: 7, segment: "suv" },
+      { name: "Audi Q3 35 TDI", fuel: "diesel", conso: 5.5, price: 46200, ins: 1100, maint: 1120, cv: 8, segment: "suv" },
+      { name: "MG4 Standard 51 kWh", fuel: "electrique", conso: 16.4, price: 29990, ins: 690, maint: 430, cv: 5, segment: "compacte" },
+      { name: "Fiat 500e 42 kWh", fuel: "electrique", conso: 14.8, price: 30400, ins: 590, maint: 410, cv: 3, segment: "citadine" }
     ];
 
-    const animState = { energy: 0, month: 0, kmCost: 0 };
-    const STORAGE_KEY = 'sim_auto_2027_v7';
+    /* Tarifs régionaux CV 2026-2027 pour les 96 départements métropolitains */
+    const REGION_CV = {
+      ARA: 43, BFC: 60, BRE: 60, CVL: 60, COR: 43, GE: 60, HDF: 42,
+      IDF: 54.95, NOR: 60, NAQ: 53, OCC: 54.5, PDL: 51, PACA: 59
+    };
+
+    const DEPTS_RAW = [
+      ["01","Ain","ARA"],["02","Aisne","HDF"],["03","Allier","ARA"],["04","Alpes-de-Haute-Provence","PACA"],
+      ["05","Hautes-Alpes","PACA"],["06","Alpes-Maritimes","PACA"],["07","Ardèche","ARA"],["08","Ardennes","GE"],
+      ["09","Ariège","OCC"],["10","Aube","GE"],["11","Aude","OCC"],["12","Aveyron","OCC"],
+      ["13","Bouches-du-Rhône","PACA"],["14","Calvados","NOR"],["15","Cantal","ARA"],["16","Charente","NAQ"],
+      ["17","Charente-Maritime","NAQ"],["18","Cher","CVL"],["19","Corrèze","NAQ"],["2A","Corse-du-Sud","COR"],
+      ["2B","Haute-Corse","COR"],["21","Côte-d'Or","BFC"],["22","Côtes-d'Armor","BRE"],["23","Creuse","NAQ"],
+      ["24","Dordogne","NAQ"],["25","Doubs","BFC"],["26","Drôme","ARA"],["27","Eure","NOR"],
+      ["28","Eure-et-Loir","CVL"],["29","Finistère","BRE"],["30","Gard","OCC"],["31","Haute-Garonne","OCC"],
+      ["32","Gers","OCC"],["33","Gironde","NAQ"],["34","Hérault","OCC"],["35","Ille-et-Vilaine","BRE"],
+      ["36","Indre","CVL"],["37","Indre-et-Loire","CVL"],["38","Isère","ARA"],["39","Jura","BFC"],
+      ["40","Landes","NAQ"],["41","Loir-et-Cher","CVL"],["42","Loire","ARA"],["43","Haute-Loire","ARA"],
+      ["44","Loire-Atlantique","PDL"],["45","Loiret","CVL"],["46","Lot","OCC"],["47","Lot-et-Garonne","NAQ"],
+      ["48","Lozère","OCC"],["49","Maine-et-Loire","PDL"],["50","Manche","NOR"],["51","Marne","GE"],
+      ["52","Haute-Marne","GE"],["53","Mayenne","PDL"],["54","Meurthe-et-Moselle","GE"],["55","Meuse","GE"],
+      ["56","Morbihan","BRE"],["57","Moselle","GE"],["58","Nièvre","BFC"],["59","Nord","HDF"],
+      ["60","Oise","HDF"],["61","Orne","NOR"],["62","Pas-de-Calais","HDF"],["63","Puy-de-Dôme","ARA"],
+      ["64","Pyrénées-Atlantiques","NAQ"],["65","Hautes-Pyrénées","OCC"],["66","Pyrénées-Orientales","OCC"],["67","Bas-Rhin","GE"],
+      ["68","Haut-Rhin","GE"],["69","Rhône","ARA"],["70","Haute-Saône","BFC"],["71","Saône-et-Loire","BFC"],
+      ["72","Sarthe","PDL"],["73","Savoie","ARA"],["74","Haute-Savoie","ARA"],["75","Paris","IDF"],
+      ["76","Seine-Maritime","NOR"],["77","Seine-et-Marne","IDF"],["78","Yvelines","IDF"],["79","Deux-Sèvres","NAQ"],
+      ["80","Somme","HDF"],["81","Tarn","OCC"],["82","Tarn-et-Garonne","OCC"],["83","Var","PACA"],
+      ["84","Vaucluse","PACA"],["85","Vendée","PDL"],["86","Vienne","NAQ"],["87","Haute-Vienne","NAQ"],
+      ["88","Vosges","GE"],["89","Yonne","BFC"],["90","Territoire de Belfort","BFC"],["91","Essonne","IDF"],
+      ["92","Hauts-de-Seine","IDF"],["93","Seine-Saint-Denis","IDF"],["94","Val-de-Marne","IDF"],["95","Val-d'Oise","IDF"]
+    ];
+
+    /* =========================================================================
+       ÉTAT GLOBAL DE L'APPLICATION
+       ========================================================================= */
+    const state = {
+      prices: { ...DEFAULT_PRICES },
+      models: [...DEFAULT_MODELS],
+      depts: DEPTS_RAW.map(([code, name, reg]) => ({ code, name, rate: REGION_CV[reg] || 50 })),
+      selectedCar: DEFAULT_MODELS[0],
+      km: 15000,
+      salary: 2100,
+      profile: "std",
+      deptCode: "62",
+      opts: { pneus: false, obd2: false, booster: false },
+      animatedNums: { monthly: 0, yearly: 0, hours: 0 },
+      lastCalc: null,
+      altCar: null
+    };
+
+    const fmtInt = (n) => Math.round(n).toLocaleString("fr-FR");
+    const fmtDec = (n, d = 2) => Number(n).toFixed(d).replace(".", ",");
+    const fuelLabel = (f) => ({
+      essence: "Essence", diesel: "Diesel", hybride: "Hybride", electrique: "Électrique", gpl: "GPL / Eco-G"
+    }[f] || "Essence");
+
+    /* =========================================================================
+       CHARGEMENT DES JSON EXTERNES (AVEC NORMALISATION TOLÉRANTE)
+       ========================================================================= */
+    async function hydrateExternalData() {
+      const safeFetch = async (url) => {
+        try {
+          const r = await fetch(url, { cache: "no-store" });
+          return r.ok ? await r.json() : null;
+        } catch { return null; }
+      };
+
+      const [pData, mData, dData] = await Promise.all([
+        safeFetch("./prices.json"),
+        safeFetch("./models.json"),
+        safeFetch("./departments.json")
+      ]);
+
+      if (pData && typeof pData === "object") {
+        const pick = (...keys) => {
+          for (const k of keys) {
+            if (pData[k] && !isNaN(parseFloat(pData[k]))) return parseFloat(pData[k]);
+          }
+          return null;
+        };
+        state.prices.essence = pick("sp95_e10", "e10", "SP95-E10", "essence", "sp95") || state.prices.essence;
+        state.prices.hybride = state.prices.essence;
+        state.prices.diesel = pick("gazole", "diesel", "Gazole", "b7") || state.prices.diesel;
+        state.prices.electrique = pick("elec", "electrique", "kwh", "electricity") || state.prices.electrique;
+        state.prices.gpl = pick("gpl", "GPLc") || state.prices.gpl;
+      }
+
+      if (Array.isArray(mData) && mData.length > 5) {
+        const mapped = mData.map((m) => {
+          const rawFuel = String(m.fuel || m.carburant || m.energie || "essence").toLowerCase();
+          let fuel = "essence";
+          if (rawFuel.includes("elec") || rawFuel.includes("élec")) fuel = "electrique";
+          else if (rawFuel.includes("dies") || rawFuel.includes("gaz")) fuel = "diesel";
+          else if (rawFuel.includes("hyb")) fuel = "hybride";
+          else if (rawFuel.includes("gpl")) fuel = "gpl";
+
+          const price = Number(m.price || m.prix || m.prix_neuf || 25000);
+          return {
+            name: m.name || m.nom || m.modele || "Modèle",
+            fuel,
+            conso: Number(m.conso || m.consumption || (fuel === "electrique" ? 16 : 5.8)),
+            price,
+            ins: Number(m.ins || m.assurance || Math.round(price * 0.025)),
+            maint: Number(m.maint || m.entretien || (fuel === "electrique" ? 450 : Math.round(price * 0.024))),
+            cv: Number(m.cv || m.chevaux || 6),
+            segment: m.segment || (price < 24000 ? "citadine" : price < 36000 ? "compacte" : "suv")
+          };
+        });
+        const names = new Set(mapped.map(x => x.name.toLowerCase()));
+        state.models = [...mapped, ...DEFAULT_MODELS.filter(d => !names.has(d.name.toLowerCase()))];
+      }
+
+      if (Array.isArray(dData) && dData.length > 20) {
+        state.depts = dData.map((d) => ({
+          code: String(d.code || d.numero || d.id || "75"),
+          name: d.name || d.nom || "Département",
+          rate: Number(d.rate || d.prix_cv || d.tarif_cv || 50)
+        }));
+      }
+
+      document.getElementById("tickE10").textContent = state.prices.essence.toFixed(2) + "€";
+      document.getElementById("tickGo").textContent = state.prices.diesel.toFixed(2) + "€";
+      document.getElementById("tickElec").textContent = state.prices.electrique.toFixed(2) + "€";
+      document.getElementById("catalogCount").textContent = state.models.length + " modèles actifs";
+    }
+
+    /* =========================================================================
+       MOTEUR DE CALCUL PRINCIPAL (COÛT RÉEL + CHOC SALAIRE + DIAGNOSTIC)
+       ========================================================================= */
+    function computeCarMetrics(car, km, profile, opts = { pneus: false, obd2: false, booster: false }) {
+      const unitPrice = state.prices[car.fuel] || state.prices.essence;
+      let fuelYear = (km / 100) * car.conso * unitPrice;
+
+      // Multiplicateurs profil assurance
+      const profMult = profile === "eco" ? 0.8 : profile === "urban" ? 1.32 : 1.0;
+      const insYear = car.ins * profMult;
+
+      // Entretien & pneus indexés sur le kilométrage
+      const kmFactor = Math.max(0.65, km / 15000);
+      const weightTireFactor = car.fuel === "electrique" ? 1.08 : 1.0;
+      const maintYear = car.maint * Math.pow(kmFactor, 0.82) * weightTireFactor;
+
+      // Décote réelle annualisée (amortissement réaliste sur 8 ans)
+      const depRate = car.fuel === "electrique" ? 0.115 : car.fuel === "hybride" ? 0.088 : 0.098;
+      const kmDepBonus = km > 15000 ? ((km - 15000) / 10000) * 0.014 : 0;
+      const depYear = car.price * (depRate + kmDepBonus);
+
+      // Optimisations actives
+      const savePneus = Math.round(fuelYear * 0.055);
+      const saveObd2 = opts.obd2 ? 90 : 0;
+      const saveBooster = opts.booster ? 150 : 0;
+      const activePneusSave = opts.pneus ? savePneus : 0;
+
+      const totalSavings = activePneusSave + saveObd2 + saveBooster;
+      const effectiveFuelYear = Math.max(0, fuelYear - activePneusSave);
+      const effectiveMaintYear = Math.max(120, maintYear - saveObd2 * 0.5 - saveBooster * 0.35);
+
+      const rawYearly = fuelYear + insYear + maintYear + depYear;
+      const yearly = Math.max(600, rawYearly - totalSavings);
+      const monthly = yearly / 12;
+      const perKm = yearly / Math.max(1, km);
+
+      return {
+        monthly, yearly, perKm,
+        fuelYear: effectiveFuelYear,
+        rawFuelYear: fuelYear,
+        insYear,
+        maintYear: effectiveMaintYear,
+        depYear,
+        savePneus,
+        totalSavings
+      };
+    }
+
+    function getMechanicalDiagnostic(car, km) {
+      if (car.fuel === "diesel" && km < 12000) {
+        return {
+          title: "Alerte Mécanique · Risque FAP / Vanne EGR",
+          body: `À ${fmtInt(km)} km/an, un diesel n'atteint pas assez souvent sa température de régénération. Risque élevé d'encrassement FAP et vanne EGR (facture moyenne 650 € à 1 400 €). Un modèle essence ou hybride est plus cohérent.`
+        };
+      }
+      if (car.fuel === "electrique") {
+        return {
+          title: "Vérité Mécanique · Masse & Usure Pneumatique",
+          body: `Le couple instantané et le poids de la batterie sollicitent davantage les pneus (+15 à 20 % d'usure si la pression dérive). Contrôler la pression chaque mois préserve l'autonomie et les trains roulants.`
+        };
+      }
+      if (km >= 25000) {
+        return {
+          title: "Vérité Mécanique · Gros Rouleur (> 25 000 km/an)",
+          body: `À ce rythme, la décote kilométrique et les consommables (freins, pneus, révisions) pèsent plus lourd que l'assurance. Vérifiez le Duel 8 ans ci-dessous : l'écart énergétique devient décisif.`
+        };
+      }
+      if (km <= 8000) {
+        return {
+          title: "Vérité Mécanique · Trajets Courts & Batterie 12V",
+          body: `Avec ${fmtInt(km)} km/an, l'alternateur recharge peu sur trajets courts : la batterie 12V est la 1re cause de panne immobilisante en hiver, et le coût fixe par kilomètre explose.`
+        };
+      }
+      return {
+        title: "Vérité Mécanique · Profil Équilibré",
+        body: `Votre kilométrage (${fmtInt(km)} km/an) correspond à l'usage nominal d'une motorisation ${fuelLabel(car.fuel).toLowerCase()}. Vos deux plus gros leviers immédiats restent la pression des pneus (-5 % conso) et l'évitement des petits passages garage.`
+      };
+    }
+
+    function findBestAlternative(currentCar, km, profile) {
+      const currentCost = computeCarMetrics(currentCar, km, profile).yearly;
+      let best = null;
+      let maxDiff = 220;
+
+      for (const m of state.models) {
+        if (m.name === currentCar.name) continue;
+        const c = computeCarMetrics(m, km, profile).yearly;
+        const diff = currentCost - c;
+        if (diff > maxDiff) {
+          maxDiff = diff;
+          best = { car: m, savings: diff };
+        }
+      }
+      return best;
+    }
+
+    function animateValue(el, key, target, formatter) {
+      if (window.gsap) {
+        gsap.to(state.animatedNums, {
+          [key]: target,
+          duration: 0.55,
+          ease: "power3.out",
+          onUpdate: () => { el.textContent = formatter(state.animatedNums[key]); }
+        });
+      } else {
+        state.animatedNums[key] = target;
+        el.textContent = formatter(target);
+      }
+    }
+
+    function updateUI() {
+      const car = state.selectedCar;
+      const calc = computeCarMetrics(car, state.km, state.profile, state.opts);
+      state.lastCalc = calc;
+
+      // Specs strip
+      document.getElementById("specFuel").textContent = fuelLabel(car.fuel);
+      document.getElementById("specConso").textContent =
+        car.fuel === "electrique" ? `${car.conso} kWh/100` : `${car.conso} L/100`;
+      document.getElementById("specPrice").textContent = `${fmtInt(car.price)} €`;
+      document.getElementById("resCarName").textContent = `${car.name.toUpperCase()} · COÛT RÉEL`;
+
+      // Animated hero KPIs
+      animateValue(document.getElementById("outMonthly"), "monthly", calc.monthly, (v) => fmtInt(v));
+      animateValue(document.getElementById("outYearly"), "yearly", calc.yearly, (v) => `${fmtInt(v)} €`);
+      document.getElementById("outPerKm").textContent = `${fmtDec(calc.perKm)} €`;
+      document.getElementById("outFuelYear").textContent = `${fmtInt(calc.fuelYear)} €`;
+
+      // Savings badge
+      const pill = document.getElementById("savingPill");
+      if (calc.totalSavings > 0) {
+        pill.classList.add("visible");
+        document.getElementById("savingPillText").textContent = `-${fmtInt(calc.totalSavings)} €/an optimisés`;
+      } else {
+        pill.classList.remove("visible");
+      }
+      document.getElementById("totalOptSummary").textContent = `${fmtInt(calc.totalSavings)} € / an`;
+
+      // Dynamic tire savings & ROI months
+      document.getElementById("optSavePneus").textContent = `-${fmtInt(calc.savePneus)} € / an estimés`;
+      const roiMonths = Math.max(2, Math.min(18, Math.round((EQUIPMENT_COST.pneus / Math.max(1, calc.savePneus)) * 12)));
+      document.getElementById("roiPneus").textContent = `Rentabilisé en ${roiMonths} mois de carburant`;
+
+      // Shock Salary (base 151.67 h/mois)
+      const hourlyNet = state.salary / 151.67;
+      const hoursMonth = calc.monthly / hourlyNet;
+      const workDays = hoursMonth / 7;
+      const sharePct = Math.min(100, (calc.monthly / state.salary) * 100);
+
+      animateValue(document.getElementById("outHours"), "hours", hoursMonth, (v) => `${fmtDec(v, 1)} h`);
+      document.getElementById("outDays").textContent = `${fmtDec(workDays, 1)} jours`;
+      document.getElementById("workBarFill").style.width = `${Math.max(5, sharePct)}%`;
+
+      // Mirror Benchmark vs French median at same mileage
+      const benchmarkYearly = 2350 + state.km * 0.205;
+      const diffPct = Math.round(((calc.yearly - benchmarkYearly) / benchmarkYearly) * 100);
+      const mirror = document.getElementById("mirrorBadge");
+      if (diffPct <= -5) {
+        mirror.className = "mirror-badge good";
+        mirror.textContent = `${diffPct} % sous la moyenne`;
+      } else if (diffPct <= 6) {
+        mirror.className = "mirror-badge";
+        mirror.textContent = "Dans la moyenne FR";
+      } else {
+        mirror.className = "mirror-badge warn";
+        mirror.textContent = `+${diffPct} % au-dessus moyenne`;
+      }
+
+      // Breakdown bar & values
+      const sumParts = calc.fuelYear + calc.insYear + calc.maintYear + calc.depYear;
+      document.getElementById("barFuel").style.width = `${(calc.fuelYear / sumParts) * 100}%`;
+      document.getElementById("barIns").style.width = `${(calc.insYear / sumParts) * 100}%`;
+      document.getElementById("barMaint").style.width = `${(calc.maintYear / sumParts) * 100}%`;
+      document.getElementById("barDep").style.width = `${(calc.depYear / sumParts) * 100}%`;
+
+      document.getElementById("bdFuelVal").textContent = `${fmtInt(calc.fuelYear / 12)} €/m`;
+      document.getElementById("bdInsVal").textContent = `${fmtInt(calc.insYear / 12)} €/m`;
+      document.getElementById("bdMaintVal").textContent = `${fmtInt(calc.maintYear / 12)} €/m`;
+      document.getElementById("bdDepVal").textContent = `${fmtInt(calc.depYear / 12)} €/m`;
+
+      // Mechanical Diagnostic
+      const diag = getMechanicalDiagnostic(car, state.km);
+      document.getElementById("mechTitle").textContent = diag.title;
+      document.getElementById("mechBody").textContent = diag.body;
+
+      // 1-Click Alternative
+      const alt = findBestAlternative(car, state.km, state.profile);
+      state.altCar = alt ? alt.car : null;
+      const altBanner = document.getElementById("altBanner");
+      if (alt) {
+        altBanner.style.display = "flex";
+        document.getElementById("altText").innerHTML =
+          `Sur ${fmtInt(state.km)} km/an, passer sur <strong>${alt.car.name}</strong> vous libère <strong>${fmtInt(alt.savings)} €/an</strong>.`;
+      } else {
+        altBanner.style.display = "none";
+      }
+
+      // Sync Duel A with current car
+      const duelA = document.getElementById("duelCarA");
+      if (duelA.options.length && duelA.value !== car.name) {
+        duelA.value = car.name;
+        updateDuel();
+      }
+    }
+
+    /* =========================================================================
+       EXPORT CARTE STORY 9:16 (PNG HAUTE DÉFINITION VIA CANVAS)
+       ========================================================================= */
+    function exportStoryCard() {
+      if (!state.lastCalc) return;
+      const c = document.createElement("canvas");
+      c.width = 1080;
+      c.height = 1920;
+      const ctx = c.getContext("2d");
+
+      // Fond Dark Editorial
+      const bgGrad = ctx.createRadialGradient(220, 260, 40, 540, 960, 1300);
+      bgGrad.addColorStop(0, "#1E120D");
+      bgGrad.addColorStop(0.5, "#0B0B10");
+      bgGrad.addColorStop(1, "#050507");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Lignes de grille subtiles
+      ctx.strokeStyle = "rgba(255,255,255,0.04)";
+      ctx.lineWidth = 1;
+      for (let x = 90; x < 1080; x += 120) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke();
+      }
+
+      // Header marque
+      ctx.fillStyle = "#FF5A1F";
+      ctx.fillRect(90, 130, 22, 22);
+      ctx.fillStyle = "#F4F4F6";
+      ctx.font = "700 32px 'Space Grotesk', sans-serif";
+      ctx.fillText("SIMULATEUR—AUTO.COM", 132, 152);
+      ctx.fillStyle = "#93939E";
+      ctx.font = "500 24px 'JetBrains Mono', monospace";
+      ctx.fillText("BILAN BUDGET RÉEL · 2027", 90, 210);
+
+      // Modèle
+      ctx.fillStyle = "#FF5A1F";
+      ctx.font = "600 26px 'JetBrains Mono', monospace";
+      ctx.fillText(`${fuelLabel(state.selectedCar.fuel).toUpperCase()} · ${fmtInt(state.km)} KM/AN`, 90, 380);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 64px 'Space Grotesk', sans-serif";
+      ctx.fillText(state.selectedCar.name.slice(0, 26), 90, 465);
+
+      // Bloc coût mensuel
+      ctx.fillStyle = "rgba(255,255,255,0.04)";
+      ctx.strokeStyle = "rgba(255,255,255,0.14)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(90, 560, 900, 340, 32);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#93939E";
+      ctx.font = "500 28px 'JetBrains Mono', monospace";
+      ctx.fillText("COÛT COMPLET TOUT COMPRIS", 140, 635);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 148px 'Space Grotesk', sans-serif";
+      ctx.fillText(`${fmtInt(state.lastCalc.monthly)} €`, 140, 800);
+      ctx.fillStyle = "#93939E";
+      ctx.font = "500 42px 'JetBrains Mono', monospace";
+      ctx.fillText(`/ mois   (${fmtDec(state.lastCalc.perKm)} €/km)`, 140, 865);
+
+      // Choc salaire
+      const hours = state.lastCalc.monthly / (state.salary / 151.67);
+      ctx.fillStyle = "rgba(255,90,31,0.12)";
+      ctx.strokeStyle = "rgba(255,90,31,0.45)";
+      ctx.beginPath();
+      ctx.roundRect(90, 960, 900, 280, 32);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#FF5A1F";
+      ctx.font = "600 26px 'JetBrains Mono', monospace";
+      ctx.fillText("CHOC SALAIRE (TEMPS TRAVAILLÉ)", 140, 1030);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 84px 'Space Grotesk', sans-serif";
+      ctx.fillText(`${fmtDec(hours, 1)} heures / mois`, 140, 1135);
+      ctx.fillStyle = "#D4D4D8";
+      ctx.font = "500 32px 'Inter', sans-serif";
+      ctx.fillText(`Soit ${fmtDec(hours / 7, 1)} jours de travail chaque mois pour rouler.`, 140, 1198);
+
+      // Footer CTA
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.roundRect(90, 1620, 900, 130, 65);
+      ctx.fill();
+      ctx.fillStyle = "#070709";
+      ctx.font = "700 36px 'Space Grotesk', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Teste ta voiture → simulateur-auto.com", 540, 1698);
+
+      const link = document.createElement("a");
+      link.download = `bilan-${state.selectedCar.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+      link.href = c.toDataURL("image/png");
+      link.click();
+      showToast("Carte Story 9:16 téléchargée");
+    }
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
+      const t = document.getElementById("toast");
       t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    function animateValue(id, key, target, suffix, decimals = 0) {
-      const el = document.getElementById(id);
-      const start = animState[key];
-      const duration = 220;
-      const startTime = performance.now();
-      function step(now) {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 3);
-        const current = start + (target - start) * ease;
-        el.textContent = decimals > 0 ? current.toFixed(decimals) + suffix : Math.round(current).toLocaleString('fr-FR') + suffix;
-        if (progress < 1) requestAnimationFrame(step);
-        else animState[key] = target;
-      }
-      requestAnimationFrame(step);
+    /* =========================================================================
+       OUTILS SECONDAIRES : DUEL 8 ANS, LOA, CARTE GRISE, RADAR DÉTOUR
+       ========================================================================= */
+    function switchTool(id) {
+      document.querySelectorAll(".tool-tab").forEach(b => b.classList.toggle("active", b.dataset.tool === id));
+      document.querySelectorAll(".tool-pane").forEach(p => p.classList.toggle("active", p.id === `pane-${id}`));
     }
 
-    function setPreset(btn, label, fuel, conso, fixed) {
-      playTone(460, 0.04, 0.04);
-      currentCarLabel = label;
-      document.querySelectorAll('#tab-cockpit .chip').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      document.getElementById('fuel').value = fuel;
-      document.getElementById('conso').value = conso;
-      document.getElementById('conso-range').value = conso;
-      document.getElementById('fixed').value = fixed;
-      document.getElementById('fixed-range').value = fixed;
-      saveState();
-      calculate();
+    function updateDuel() {
+      const carA = state.models.find(m => m.name === document.getElementById("duelCarA").value) || state.models[0];
+      const carB = state.models.find(m => m.name === document.getElementById("duelCarB").value) || state.models[7];
+      const km = Number(document.getElementById("duelKm").value);
+      document.getElementById("duelKmVal").textContent = `${fmtInt(km)} km/an`;
+
+      const totalA = computeCarMetrics(carA, km, state.profile).yearly * 8;
+      const totalB = computeCarMetrics(carB, km, state.profile).yearly * 8;
+      const maxVal = Math.max(totalA, totalB, 1);
+
+      document.getElementById("duelNameA").textContent = carA.name;
+      document.getElementById("duelNameB").textContent = carB.name;
+      document.getElementById("duelCostA").textContent = `${fmtInt(totalA)} €`;
+      document.getElementById("duelCostB").textContent = `${fmtInt(totalB)} €`;
+      document.getElementById("duelFillA").style.width = `${(totalA / maxVal) * 100}%`;
+      document.getElementById("duelFillB").style.width = `${(totalB / maxVal) * 100}%`;
+
+      const diff = Math.abs(totalA - totalB);
+      const winner = totalA <= totalB ? carA.name : carB.name;
+      document.getElementById("duelVerdict").textContent = `${winner} gagne de ${fmtInt(diff)} €`;
+      document.getElementById("duelSub").textContent =
+        `Sur 8 ans (${fmtInt(km * 8)} km parcourus), l'écart moyen représente ${fmtInt(diff / 96)} € par mois en faveur de ${winner}.`;
     }
 
-    function shareLink() {
-      playTone(500, 0.04, 0.04);
-      const params = new URLSearchParams({
-        fuel: document.getElementById('fuel').value,
-        km: document.getElementById('km').value,
-        conso: document.getElementById('conso').value,
-        fixed: document.getElementById('fixed').value,
-        dept: document.getElementById('dept-select').value
-      });
-      const url = `${window.location.origin}/?${params.toString()}`;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(() => showToast('Lien de simulation copié !'));
-      }
+    function updateLoa() {
+      const price = Number(document.getElementById("loaPrice").value) || 0;
+      const apport = Number(document.getElementById("loaApport").value) || 0;
+      const rent = Number(document.getElementById("loaRent").value) || 0;
+      const months = Number(document.getElementById("loaMonths").value) || 36;
+      const buyout = Number(document.getElementById("loaBuyout").value) || 0;
+
+      const noBuy = apport + rent * months;
+      const fullLoa = noBuy + buyout;
+      const surcout = fullLoa - price;
+
+      document.getElementById("loaOutNoBuy").textContent = `${fmtInt(noBuy)} €`;
+      document.getElementById("loaOutFull").textContent = `${fmtInt(fullLoa)} €`;
+      const diffEl = document.getElementById("loaDiff");
+      diffEl.textContent = `${surcout >= 0 ? "+" : ""}${fmtInt(surcout)} €`;
+      diffEl.style.color = surcout > 2500 ? "var(--accent)" : "var(--emerald)";
+
+      document.getElementById("loaAdvice").textContent =
+        surcout > 3000
+          ? `Si vous rachetez le véhicule en fin de contrat, la LOA vous coûte ${fmtInt(surcout)} € de plus que le prix catalogue. Sans rachat, vous aurez versé ${fmtInt(noBuy)} € (${Math.round((noBuy / Math.max(1, price)) * 100)} % du prix neuf) sans conserver de capital.`
+          : `Financement contenu : vérifiez toutefois le forfait kilométrique inclus et les frais de remise en état en fin de contrat.`;
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          label: currentCarLabel,
-          fuel: document.getElementById('fuel').value,
-          km: document.getElementById('km').value,
-          conso: document.getElementById('conso').value,
-          fixed: document.getElementById('fixed').value,
-          finance: document.getElementById('finance').value,
-          salary: document.getElementById('salary').value,
-          dept: document.getElementById('dept-select').value
-        }));
-      } catch (e) {}
+    function updateCarteGrise() {
+      const code = document.getElementById("cgDept").value;
+      const dept = state.depts.find(d => d.code === code) || { rate: 50, name: "France" };
+      const cv = Math.max(1, Number(document.getElementById("cgCv").value) || 5);
+      const age = document.getElementById("cgAge").value;
+      const fuel = document.getElementById("cgFuel").value;
+
+      let y1 = fuel === "elec" ? 0 : cv * dept.rate;
+      if (age === "over10") y1 *= 0.5;
+      const total = y1 + 11 + 2.76;
+
+      document.getElementById("cgY1").textContent = `${y1.toFixed(2)} €`;
+      document.getElementById("cgTotal").textContent = total.toFixed(2);
+      document.getElementById("cgNote").textContent =
+        `Tarif appliqué dans le ${dept.code} (${dept.name}) : ${dept.rate.toFixed(2)} € / CV${fuel === "elec" ? " — exonération régionale 100 % électrique appliquée" : ""}.`;
     }
 
-    function loadState() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.has('fuel') || params.has('km') || params.has('dept')) {
-        if (params.get('fuel')) document.getElementById('fuel').value = params.get('fuel');
-        if (params.get('km')) { document.getElementById('km').value = params.get('km'); document.getElementById('km-range').value = params.get('km'); }
-        if (params.get('conso')) { document.getElementById('conso').value = params.get('conso'); document.getElementById('conso-range').value = params.get('conso'); }
-        if (params.get('fixed')) { document.getElementById('fixed').value = params.get('fixed'); document.getElementById('fixed-range').value = params.get('fixed'); }
-        if (params.get('dept')) document.getElementById('dept-select').dataset.pending = params.get('dept');
-        return;
-      }
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const s = JSON.parse(raw);
-        if (s.label) currentCarLabel = s.label;
-        if (s.fuel) document.getElementById('fuel').value = s.fuel;
-        if (s.km) { document.getElementById('km').value = s.km; document.getElementById('km-range').value = s.km; }
-        if (s.conso) { document.getElementById('conso').value = s.conso; document.getElementById('conso-range').value = s.conso; }
-        if (s.fixed) { document.getElementById('fixed').value = s.fixed; document.getElementById('fixed-range').value = s.fixed; }
-        if (s.finance !== undefined) document.getElementById('finance').value = s.finance;
-        if (s.salary) document.getElementById('salary').value = s.salary;
-        if (s.dept) document.getElementById('dept-select').dataset.pending = s.dept;
-      } catch (e) {}
+    function updateRadar() {
+      const dist = Number(document.getElementById("radDist").value);
+      const diffCts = Number(document.getElementById("radDiff").value) / 100;
+      const litres = Number(document.getElementById("radLitres").value);
+
+      document.getElementById("radDistVal").textContent = `${dist} km A/R`;
+      document.getElementById("radDiffVal").textContent = `${diffCts.toFixed(2)} € / L`;
+      document.getElementById("radLitresVal").textContent = `${litres} Litres`;
+
+      const gross = litres * diffCts;
+      const fuelPrice = state.selectedCar.fuel === "diesel" ? state.prices.diesel : state.prices.essence;
+      const consoRef = state.selectedCar.fuel === "electrique" ? 6.0 : state.selectedCar.conso;
+      const detourFuelCost = (dist / 100) * consoRef * fuelPrice;
+      const detourWearCost = dist * 0.11; // pneus + entretien + décote au km
+      const totalDetourCost = detourFuelCost + detourWearCost;
+      const net = gross - totalDetourCost;
+
+      document.getElementById("radGross").textContent = `${gross.toFixed(2)} €`;
+      document.getElementById("radCost").textContent = `${totalDetourCost.toFixed(2)} €`;
+      const netEl = document.getElementById("radNet");
+      netEl.textContent = `${net >= 0 ? "+" : ""}${net.toFixed(2)} €`;
+      netEl.style.color = net > 0.5 ? "var(--emerald)" : "var(--accent)";
+
+      document.getElementById("radExplain").textContent =
+        net > 0.5
+          ? `Détour rentable : vous gagnez réellement ${net.toFixed(2)} € net une fois le carburant du trajet et l'usure mécanique déduits.`
+          : `Piège classique : en comptant le carburant brûlé et l'usure du véhicule sur ${dist} km A/R, ce détour vous fait perdre de l'argent (ou ne rapporte presque rien).`;
     }
 
-    const searchInput = document.getElementById('model-search');
-    const searchBox = document.getElementById('search-dropdown');
+    /* =========================================================================
+       INTERACTIONS UI & INITIALISATION
+       ========================================================================= */
+    function bindControls() {
+      // Liens Amazon
+      document.getElementById("linkPneus").href = AMAZON_LINKS.pneus;
+      document.getElementById("linkObd2").href = AMAZON_LINKS.obd2;
+      document.getElementById("linkBooster").href = AMAZON_LINKS.booster;
 
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.trim().toLowerCase();
-      if (!q) { searchBox.style.display = 'none'; return; }
-      const hits = allModels.filter(m =>
-        m.name.toLowerCase().includes(q) ||
-        (m.brand && m.brand.toLowerCase().includes(q)) ||
-        (m.cat && m.cat.toLowerCase().includes(q))
-      ).slice(0, 12);
-      if (!hits.length) {
-        searchBox.innerHTML = '<div class="search-row" style="color:#64748B;cursor:default;">Aucun modèle trouvé — ajustez les curseurs librement</div>';
-      } else {
-        searchBox.innerHTML = hits.map((m, idx) => `
-          <div class="search-row" data-idx="${idx}">
-            <strong>${m.name}</strong>
-            <span>${m.cat || ''} • ${m.conso}</span>
+      // Départements selects
+      const deptSel = document.getElementById("deptSelect");
+      const cgDept = document.getElementById("cgDept");
+      const deptHtml = state.depts
+        .map(d => `<option value="${d.code}">${d.code} — ${d.name} (${d.rate.toFixed(2)} €/CV)</option>`)
+        .join("");
+      deptSel.innerHTML = deptHtml;
+      cgDept.innerHTML = deptHtml;
+      deptSel.value = "62";
+      cgDept.value = "62";
+
+      // Duel selects
+      const duelA = document.getElementById("duelCarA");
+      const duelB = document.getElementById("duelCarB");
+      const modHtml = state.models.map(m => `<option value="${m.name}">${m.name} (${fuelLabel(m.fuel)})</option>`).join("");
+      duelA.innerHTML = modHtml;
+      duelB.innerHTML = modHtml;
+      duelA.value = state.selectedCar.name;
+      duelB.value = (state.models.find(m => m.name.includes("Yaris")) || state.models[1]).name;
+
+      // Recherche modèle
+      const searchInput = document.getElementById("carSearch");
+      const searchResults = document.getElementById("searchResults");
+      searchInput.value = state.selectedCar.name;
+
+      const renderSearch = (query) => {
+        const q = query.trim().toLowerCase();
+        const matches = state.models.filter(m => m.name.toLowerCase().includes(q) || m.fuel.includes(q)).slice(0, 12);
+        searchResults.innerHTML = matches.map(m => `
+          <div class="search-item" data-name="${m.name}">
+            <span>${m.name}</span>
+            <span class="search-item-meta">${fuelLabel(m.fuel)} · ${fmtInt(m.price)}€</span>
           </div>
-        `).join('');
-        searchBox.querySelectorAll('.search-row').forEach((el, idx) => {
-          el.addEventListener('click', () => {
-            const chosen = hits[idx];
-            setPreset(null, chosen.name, chosen.fuel, chosen.conso, chosen.fixed);
-            searchInput.value = '';
-            searchBox.style.display = 'none';
-            showToast('Modèle chargé : ' + chosen.name);
+        `).join("") || `<div class="search-item"><span style="color:var(--text-muted)">Aucun modèle trouvé</span></div>`;
+        searchResults.classList.add("open");
+      };
+
+      searchInput.addEventListener("focus", () => renderSearch(""));
+      searchInput.addEventListener("input", (e) => renderSearch(e.target.value));
+      searchResults.addEventListener("click", (e) => {
+        const item = e.target.closest(".search-item[data-name]");
+        if (!item) return;
+        const found = state.models.find(m => m.name === item.dataset.name);
+        if (found) {
+          state.selectedCar = found;
+          searchInput.value = found.name;
+          searchResults.classList.remove("open");
+          document.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b.dataset.quick === found.name));
+          updateUI();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-box")) searchResults.classList.remove("open");
+      });
+
+      // Quick model pills
+      document.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const found = state.models.find(m => m.name === btn.dataset.quick);
+          if (!found) return;
+          state.selectedCar = found;
+          searchInput.value = found.name;
+          document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          updateUI();
+        });
+      });
+
+      // Sliders
+      document.getElementById("kmSlider").addEventListener("input", (e) => {
+        state.km = Number(e.target.value);
+        document.getElementById("kmDisplay").textContent = `${fmtInt(state.km)} km / an`;
+        updateUI();
+      });
+
+      document.getElementById("salarySlider").addEventListener("input", (e) => {
+        state.salary = Number(e.target.value);
+        document.getElementById("salaryDisplay").textContent = `${fmtInt(state.salary)} € / mois`;
+        updateUI();
+      });
+
+      // Profile segmented
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.profile = btn.dataset.profile;
+          document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          updateUI();
+        });
+      });
+
+      // Dept select sync
+      deptSel.addEventListener("change", (e) => {
+        state.deptCode = e.target.value;
+        const d = state.depts.find(x => x.code === state.deptCode);
+        if (d) document.getElementById("deptRateTag").textContent = `${d.rate.toFixed(2)} €/CV`;
+        cgDept.value = state.deptCode;
+        updateCarteGrise();
+      });
+
+      // Optimization switches
+      document.querySelectorAll(".opt-card").forEach(card => {
+        const key = card.dataset.opt;
+        const toggle = () => {
+          state.opts[key] = !state.opts[key];
+          card.classList.toggle("active", state.opts[key]);
+          updateUI();
+        };
+        card.querySelector(".switch").addEventListener("click", toggle);
+        card.querySelector(".opt-title").addEventListener("click", toggle);
+      });
+
+      // 1-Click alternative button -> opens Duel with alternative
+      document.getElementById("altBtn").addEventListener("click", () => {
+        if (!state.altCar) return;
+        duelA.value = state.selectedCar.name;
+        duelB.value = state.altCar.name;
+        document.getElementById("duelKm").value = state.km;
+        switchTool("duel");
+        updateDuel();
+        document.getElementById("outils").scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Story export
+      document.getElementById("btnStory").addEventListener("click", exportStoryCard);
+
+      // Tools listeners
+      ["duelCarA", "duelCarB", "duelKm"].forEach(id => document.getElementById(id).addEventListener("input", updateDuel));
+      ["loaPrice", "loaApport", "loaRent", "loaMonths", "loaBuyout"].forEach(id => document.getElementById(id).addEventListener("input", updateLoa));
+      ["cgDept", "cgCv", "cgAge", "cgFuel"].forEach(id => document.getElementById(id).addEventListener("input", updateCarteGrise));
+      ["radDist", "radDiff", "radLitres"].forEach(id => document.getElementById(id).addEventListener("input", updateRadar));
+
+      // Spotlight hover on desktop cards
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".card").forEach(card => {
+          card.addEventListener("mousemove", (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+            card.style.setProperty("--my", `${e.clientY - r.top}px`);
           });
         });
       }
-      searchBox.style.display = 'block';
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.search-box')) searchBox.style.display = 'none';
-    });
-
-    function bindSync(numId, rangeId) {
-      const num = document.getElementById(numId);
-      const rng = document.getElementById(rangeId);
-      num.addEventListener('input', () => { rng.value = num.value; saveState(); calculate(); });
-      rng.addEventListener('input', () => { num.value = rng.value; playTick(); saveState(); calculate(); });
     }
-    bindSync('km', 'km-range');
-    bindSync('conso', 'conso-range');
-    bindSync('fixed', 'fixed-range');
 
-    function updateRadar() {
-      const deptCode = document.getElementById('dept-select').value;
-      const fuel = document.getElementById('fuel').value;
-      const titleEl = document.getElementById('radar-title');
-      const listEl = document.getElementById('radar-list');
-      const moreEl = document.getElementById('radar-more');
+    /* =========================================================================
+       MOTEUR D'ANIMATION : PRELOADER + LENIS + GSAP SCROLLTRIGGER + MAGNETIC
+       ========================================================================= */
+    function initMotion() {
+      const preloader = document.getElementById("preloader");
+      const numEl = document.getElementById("preloaderNum");
+      const barEl = document.getElementById("preloaderBar");
+      const navbar = document.getElementById("navbar");
 
-      if (deptCode === 'FR' || !departmentsMap[deptCode]) {
-        activePrices = { ...natPrices };
-        titleEl.textContent = 'Stations moins chères : sélectionnez votre département';
-        moreEl.href = '/carburant/';
-        moreEl.textContent = 'Voir les 96 dépts →';
-        listEl.innerHTML = 'Choisissez un département ci-dessus pour appliquer les prix locaux en direct et afficher le Top 3 des stations autour de vous.';
+      // Scroll navbar glass effect
+      window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 40);
+      }, { passive: true });
+
+      if (!window.gsap) {
+        preloader.style.display = "none";
         return;
       }
 
-      const d = departmentsMap[deptCode];
-      activePrices = { ...natPrices, ...d.prices };
-      moreEl.href = `/carburant/${d.slug}.html`;
-      moreEl.textContent = `Page ${d.code} →`;
+      gsap.registerPlugin(ScrollTrigger);
 
-      if (fuel === 'Electrique_kWh') {
-        titleEl.textContent = `Tarif domicile appliqué (${d.name})`;
-        listEl.innerHTML = 'Recharge à domicile au tarif réglementé de référence (0,2516 €/kWh).';
-        return;
+      // Lenis inertiel sur desktop uniquement (garde le scroll natif iOS)
+      if (window.Lenis && window.matchMedia("(pointer: fine)").matches) {
+        const lenis = new Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
       }
 
-      const top3 = (d.top3 && d.top3[fuel]) || [];
-      titleEl.textContent = `Top 3 moins chères en ${fuel} — ${d.name} (${d.code})`;
-      if (!top3.length) {
-        listEl.innerHTML = `Prix moyen local appliqué (${activePrices[fuel].toFixed(3)} €/L).`;
-      } else {
-        listEl.innerHTML = top3.map((st, i) => `
-          <div class="station-row">
-            <div><strong>#${i + 1} ${st.v} (${st.cp})</strong> — <span style="color:var(--muted);">${st.a}</span></div>
-            <div class="station-price">${st.p.toFixed(3)} €/L</div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function calcCarteGrise() {
-      const deptCode = document.getElementById('dept-select').value;
-      const cvRate = CV_RATES[deptCode] || 46.15;
-      document.getElementById('cg-region-pill').textContent =
-        deptCode === 'FR' ? `Moyenne France (${cvRate.toFixed(2)} €/CV)` : `Dépt ${deptCode} (${cvRate.toFixed(2)} €/CV)`;
-
-      const cv = Math.max(1, parseInt(document.getElementById('cg-cv').value, 10) || 6);
-      const age = document.getElementById('cg-age').value;
-      const energy = document.getElementById('cg-energy').value;
-      const co2 = Math.max(0, parseInt(document.getElementById('cg-co2').value, 10) || 0);
-
-      let taxeReg = cv * cvRate;
-      if (age === 'plus10') taxeReg *= 0.5;
-      if (energy === 'elec' || energy === 'e85') taxeReg = 0;
-
-      const taxeTotal = Math.round(taxeReg + 13.76);
-      let malus = 0;
-      if (age === 'neuf' && energy !== 'elec' && co2 >= 113) {
-        const excess = co2 - 112;
-        malus = Math.min(70000, Math.round(50 + Math.pow(excess, 2.25) * 4.2));
-      }
-
-      const grandTotal = taxeTotal + malus;
-      lastCgMonthly = Math.round(grandTotal / 36);
-
-      document.getElementById('cg-taxe').textContent = taxeTotal.toLocaleString('fr-FR') + ' €';
-      document.getElementById('cg-malus').textContent = malus.toLocaleString('fr-FR') + ' €';
-      document.getElementById('cg-total').textContent = grandTotal.toLocaleString('fr-FR') + ' €';
-      document.getElementById('cg-monthly-add').textContent = lastCgMonthly;
-    }
-
-    function injectCarteGriseToCockpit() {
-      const curFin = parseFloat(document.getElementById('finance').value) || 0;
-      document.getElementById('finance').value = curFin + lastCgMonthly;
-      saveState();
-      calculate();
-      switchTab('tab-cockpit');
-      showToast(`+${lastCgMonthly} €/mois ajoutés dans votre budget`);
-    }
-
-    function calcCashVsLoa() {
-      const price = parseFloat(document.getElementById('cl-price').value) || 0;
-      const apport = Math.min(price, parseFloat(document.getElementById('cl-apport').value) || 0);
-      const loaMonth = parseFloat(document.getElementById('cl-loa-month').value) || 0;
-      const resale = parseFloat(document.getElementById('cl-resale').value) || 0;
-
-      const netCash = Math.max(0, price - resale);
-      const loanAmount = Math.max(0, price - apport);
-      const r = 0.055 / 12;
-      const creditMonth = loanAmount > 0 ? (loanAmount * r) / (1 - Math.pow(1 + r, -48)) : 0;
-      const netCredit = Math.max(0, apport + (creditMonth * 48) - resale);
-      const netLoa = apport + (loaMonth * 48);
-
-      document.getElementById('cl-net-cash').textContent = Math.round(netCash).toLocaleString('fr-FR') + ' €';
-      document.getElementById('cl-net-credit').textContent = Math.round(netCredit).toLocaleString('fr-FR') + ' €';
-      document.getElementById('cl-credit-m').textContent = `${Math.round(creditMonth)} €/mois (5,5 %)`;
-      document.getElementById('cl-net-loa').textContent = Math.round(netLoa).toLocaleString('fr-FR') + ' €';
-
-      const options = [
-        { name: "l'Achat Cash", cost: netCash },
-        { name: "le Crédit classique", cost: netCredit },
-        { name: "la LOA", cost: netLoa }
-      ].sort((a, b) => a.cost - b.cost);
-
-      const diff = Math.round(options[1].cost - options[0].cost);
-      document.getElementById('cl-verdict').textContent =
-        `Option la plus avantageuse sur 4 ans : ${options[0].name} (coût net ${Math.round(options[0].cost).toLocaleString('fr-FR')} € — économie de +${diff.toLocaleString('fr-FR')} € face à ${options[1].name}).`;
-    }
-
-    function renderTop10France() {
-      const f = document.getElementById('top10-fuel').value;
-      const list = (nationalTop10Map[f] || []).slice(0, 5);
-      const container = document.getElementById('top10-france-list');
-      if (!list.length) {
-        container.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;">Classement national synchronisé chaque matin à 6h.</p>';
-        return;
-      }
-      container.innerHTML = list.map((st, idx) => `
-        <div class="station-row">
-          <div><strong>#${idx + 1} ${st.v} (${st.cp})</strong> — <span style="color:var(--muted);">${st.a}</span></div>
-          <div class="station-price">${st.p.toFixed(3)} €/L</div>
-        </div>
-      `).join('');
-    }
-
-    function calcDetour() {
-      const detKm = parseFloat(document.getElementById('det-km').value) || 0;
-      const liters = parseFloat(document.getElementById('det-liters').value) || 0;
-      const diff = parseFloat(document.getElementById('det-diff').value) || 0;
-      const conso = parseFloat(document.getElementById('conso').value) || 6;
-      const fuel = document.getElementById('fuel').value;
-      const unitPrice = activePrices[fuel] || 1.75;
-
-      const grossGain = liters * diff;
-      const detourBurnCost = (detKm / 100) * conso * unitPrice;
-      const netGain = grossGain - detourBurnCost;
-      const el = document.getElementById('det-result');
-
-      if (netGain > 0.5) {
-        el.textContent = `Rentable : +${netGain.toFixed(2)} € de gain net réel (${grossGain.toFixed(2)} € gagnés - ${detourBurnCost.toFixed(2)} € brûlés pendant le détour).`;
-      } else {
-        el.textContent = `Inutile de faire le détour : bilan net de ${netGain.toFixed(2)} € sur ${detKm} km.`;
-      }
-    }
-
-    function populateDuelSelects() {
-      const s1 = document.getElementById('d1-model');
-      const s2 = document.getElementById('d2-model');
-      const opts = '<option value="CUSTOM">— Configuration libre —</option>' +
-        allModels.map((m, idx) => `<option value="${idx}">${m.name} (${m.buy ? m.buy.toLocaleString('fr-FR') + ' €' : ''})</option>`).join('');
-      s1.innerHTML = opts;
-      s2.innerHTML = opts;
-      if (allModels.length > 2) {
-        s1.value = "1";
-        const r5Idx = allModels.findIndex(m => m.name.includes("Renault 5"));
-        s2.value = r5Idx >= 0 ? String(r5Idx) : "2";
-      }
-    }
-
-    function applyDuelModel(side) {
-      const idx = document.getElementById(`d${side}-model`).value;
-      if (idx === 'CUSTOM' || !allModels[idx]) return;
-      const m = allModels[idx];
-      document.getElementById(`d${side}-buy`).value = m.buy || 20000;
-      document.getElementById(`d${side}-fuel`).value = m.fuel;
-      document.getElementById(`d${side}-conso`).value = m.conso;
-      document.getElementById(`d${side}-fixed`).value = m.fixed;
-      renderDuel8Years();
-    }
-
-    function renderDuel8Years() {
-      const km = parseFloat(document.getElementById('km').value) || 15000;
-      const buy1 = parseFloat(document.getElementById('d1-buy').value) || 0;
-      const f1 = document.getElementById('d1-fuel').value;
-      const c1 = parseFloat(document.getElementById('d1-conso').value) || 0;
-      const fx1 = parseFloat(document.getElementById('d1-fixed').value) || 0;
-      const annual1 = ((km / 100) * c1 * (activePrices[f1] || 1.75)) + fx1;
-
-      const buy2 = parseFloat(document.getElementById('d2-buy').value) || 0;
-      const f2 = document.getElementById('d2-fuel').value;
-      const c2 = parseFloat(document.getElementById('d2-conso').value) || 0;
-      const fx2 = parseFloat(document.getElementById('d2-fixed').value) || 0;
-      const annual2 = ((km / 100) * c2 * (activePrices[f2] || 1.75)) + fx2;
-
-      const m1Sel = document.getElementById('d1-model');
-      const m2Sel = document.getElementById('d2-model');
-      const name1 = m1Sel.value !== 'CUSTOM' && allModels[m1Sel.value] ? allModels[m1Sel.value].name : 'Véhicule A';
-      const name2 = m2Sel.value !== 'CUSTOM' && allModels[m2Sel.value] ? allModels[m2Sel.value].name : 'Véhicule B';
-
-      document.getElementById('d1-leg').textContent = name1;
-      document.getElementById('d2-leg').textContent = name2;
-
-      const pts1 = [], pts2 = [];
-      for (let y = 0; y <= 8; y++) {
-        pts1.push(buy1 + annual1 * y);
-        pts2.push(buy2 + annual2 * y);
-      }
-      document.getElementById('d1-8y').textContent = Math.round(pts1[8]).toLocaleString('fr-FR') + ' €';
-      document.getElementById('d2-8y').textContent = Math.round(pts2[8]).toLocaleString('fr-FR') + ' €';
-
-      const maxVal = Math.max(...pts1, ...pts2, 1000);
-      const padL = 56, padR = 20, padT = 18, padB = 30;
-      const w = 760 - padL - padR;
-      const h = 220 - padT - padB;
-      const xAt = y => padL + (y / 8) * w;
-      const yAt = v => padT + h - (v / maxVal) * h;
-
-      let gridSvg = '';
-      for (let i = 0; i <= 4; i++) {
-        const val = (maxVal / 4) * i;
-        const yy = yAt(val);
-        gridSvg += `<line x1="${padL}" y1="${yy}" x2="${760 - padR}" y2="${yy}" stroke="#CBD5E1" stroke-dasharray="3 3"/>`;
-        gridSvg += `<text x="${padL - 8}" y="${yy + 4}" fill="#64748B" font-size="11" text-anchor="end">${Math.round(val / 1000)}k€</text>`;
-      }
-      for (let y = 0; y <= 8; y++) {
-        gridSvg += `<text x="${xAt(y)}" y="${220 - 8}" fill="#64748B" font-size="11" text-anchor="middle">An ${y}</text>`;
-      }
-
-      const poly1 = pts1.map((v, y) => `${xAt(y)},${yAt(v)}`).join(' ');
-      const poly2 = pts2.map((v, y) => `${xAt(y)},${yAt(v)}`).join(' ');
-      const dots1 = pts1.map((v, y) => `<circle cx="${xAt(y)}" cy="${yAt(v)}" r="4" fill="#2563EB"/>`).join('');
-      const dots2 = pts2.map((v, y) => `<circle cx="${xAt(y)}" cy="${yAt(v)}" r="4" fill="#059669"/>`).join('');
-
-      document.getElementById('duel-svg').innerHTML = `
-        ${gridSvg}
-        <polyline fill="none" stroke="#2563EB" stroke-width="3" points="${poly1}"/>
-        <polyline fill="none" stroke="#059669" stroke-width="3" points="${poly2}"/>
-        ${dots1}
-        ${dots2}
-      `;
-
-      const banner = document.getElementById('saving-result');
-      const diff8 = Math.round(Math.abs(pts1[8] - pts2[8]));
-      const winner8 = pts1[8] < pts2[8] ? name1 : name2;
-
-      if ((buy1 > buy2 && annual1 < annual2) || (buy2 > buy1 && annual2 < annual1)) {
-        const yearsCross = Math.abs(buy1 - buy2) / Math.abs(annual2 - annual1);
-        const totalMonths = Math.round(yearsCross * 12);
-        const yrs = Math.floor(totalMonths / 12);
-        const mos = totalMonths % 12;
-        const moreExpensive = buy1 > buy2 ? name1 : name2;
-        if (yearsCross <= 8) {
-          banner.textContent = `Seuil de rentabilité : ${moreExpensive} devient rentable au bout de ${yrs} an(s) et ${mos} mois — gain net de +${diff8.toLocaleString('fr-FR')} € sur 8 ans.`;
-        } else {
-          banner.textContent = `${winner8} reste plus économique sur 8 ans (+${diff8.toLocaleString('fr-FR')} €). Il faudrait ${yrs} ans pour amortir l'écart de prix.`;
+      // Timeline ouverture rideau + mask reveal
+      const counter = { val: 0 };
+      const tl = gsap.timeline();
+      tl.to(counter, {
+        val: 100,
+        duration: 0.95,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          const v = Math.round(counter.val);
+          numEl.textContent = v < 10 ? `0${v}` : `${v}`;
+          barEl.style.width = `${v}%`;
         }
-      } else {
-        banner.textContent = `${winner8} est gagnant dès le 1er jour (+${diff8.toLocaleString('fr-FR')} € économisés sur 8 ans).`;
-      }
-    }
+      })
+      .to(preloader, {
+        yPercent: -100,
+        duration: 0.85,
+        ease: "power4.inOut",
+        onComplete: () => { preloader.style.display = "none"; }
+      })
+      .from(".line-inner", {
+        yPercent: 110,
+        duration: 0.9,
+        stagger: 0.09,
+        ease: "power4.out"
+      }, "-=0.45")
+      .to("#heroVideo", {
+        scale: 1,
+        duration: 1.4,
+        ease: "power3.out"
+      }, "-=0.85")
+      .from([".hero-kicker", ".hero-bottom"], {
+        opacity: 0,
+        y: 20,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power3.out"
+      }, "-=0.7");
 
-    function calculate() {
-      updateRadar();
-      calcCarteGrise();
-      calcCashVsLoa();
-      calcDetour();
+      // Parallax & arrondi subtil du Hero au scroll
+      gsap.to("#heroFrame", {
+        scale: 0.95,
+        borderRadius: "28px",
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: true
+        }
+      });
 
-      const fuel = document.getElementById('fuel').value;
-      const km = parseFloat(document.getElementById('km').value) || 0;
-      const conso = parseFloat(document.getElementById('conso').value) || 0;
-      const fixed = parseFloat(document.getElementById('fixed').value) || 0;
-      const financeMonth = parseFloat(document.getElementById('finance').value) || 0;
-      const salary = Math.max(100, parseFloat(document.getElementById('salary').value) || 2000);
+      // Révélation des blocs au scroll
+      gsap.utils.toArray(".gs-reveal").forEach((el) => {
+        gsap.from(el, {
+          opacity: 0,
+          y: 36,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true
+          }
+        });
+      });
 
-      document.getElementById('km-pill').textContent = km.toLocaleString('fr-FR') + ' km';
-      document.getElementById('conso-pill').textContent = conso.toFixed(1);
-      document.getElementById('fixed-pill').textContent = fixed.toLocaleString('fr-FR') + ' €';
-
-      const unitPrice = activePrices[fuel] || 1.75;
-      const energyCost = (km / 100) * conso * unitPrice;
-      const fixedPlusFinanceYear = fixed + (financeMonth * 12);
-      const totalYear = energyCost + fixedPlusFinanceYear;
-      const totalMonth = totalYear / 12;
-      const perKm = km > 0 ? totalYear / km : 0;
-
-      animateValue('res-energy', 'energy', energyCost, ' €', 0);
-      animateValue('res-month', 'month', totalMonth, ' €', 0);
-      animateValue('res-km', 'kmCost', perKm, ' €', 2);
-
-      const pctE = totalYear > 0 ? Math.round((energyCost / totalYear) * 100) : 50;
-      const pctF = 100 - pctE;
-      document.getElementById('bar-e').style.width = pctE + '%';
-      document.getElementById('bar-f').style.width = pctF + '%';
-      document.getElementById('pct-energy').textContent = pctE + '%';
-      document.getElementById('pct-fixed').textContent = pctF + '%';
-
-      const hourlyRate = salary / 151.67;
-      const hoursWorked = totalMonth / hourlyRate;
-      const pctSalary = Math.round((totalMonth / salary) * 100);
-      const dayOfMonth = Math.min(30, Math.max(1, Math.ceil((totalMonth / salary) * 30)));
-      document.getElementById('shock-hours').textContent = `${hoursWorked.toFixed(1)} h de travail / mois`;
-      document.getElementById('shock-days').textContent =
-        `Soit ${pctSalary} % de votre salaire : vous travaillez du 1er au ${dayOfMonth} du mois uniquement pour payer la voiture.`;
-
-      document.getElementById('dynamic-ins-text').textContent =
-        `Vos frais fixes représentent ${fixed.toLocaleString('fr-FR')} €/an. Comparez gratuitement les offres d'assurance adaptées à vos ${km.toLocaleString('fr-FR')} km/an.`;
-
-      const scoreEl = document.getElementById('eco-score');
-      if (perKm <= 0.14) scoreEl.textContent = 'A+ Ultra-Économe';
-      else if (perKm <= 0.21) scoreEl.textContent = 'B Maîtrisé';
-      else if (perKm <= 0.30) scoreEl.textContent = 'C Moyen';
-      else scoreEl.textContent = 'D Budget Élevé';
-
-      renderDuel8Years();
-    }
-
-    function downloadStoryCard() {
-      playTone(540, 0.05, 0.05);
-      const canvas = document.createElement('canvas');
-      canvas.width = 1080;
-      canvas.height = 1920;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#0F172A';
-      ctx.fillRect(0, 0, 1080, 1920);
-
-      ctx.fillStyle = '#38BDF8';
-      ctx.fillRect(90, 110, 140, 8);
-
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '700 30px Plus Jakarta Sans, system-ui, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText('BILAN AUTOMOBILE RÉEL • 2027', 90, 175);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 84px Plus Jakarta Sans, system-ui, sans-serif';
-      ctx.fillText(currentCarLabel, 90, 290);
-
-      const km = Number(document.getElementById('km').value).toLocaleString('fr-FR');
-      const deptSel = document.getElementById('dept-select');
-      const deptLabel = deptSel.value === 'FR' ? 'Moyenne France' : deptSel.options[deptSel.selectedIndex].text;
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '600 34px Plus Jakarta Sans, system-ui, sans-serif';
-      ctx.fillText(`${km} km/an  •  ${deptLabel}`, 90, 355);
-
-      ctx.fillStyle = 'rgba(255,255,255,0.16)';
-      ctx.fillRect(90, 420, 900, 2);
-
-      ctx.fillStyle = '#94A3B8';
-      ctx.font = '700 30px Plus Jakarta Sans, system-ui, sans-serif';
-      ctx.fillText('COÛT RÉEL TOUT COMPRIS', 90, 500);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 160px Plus Jakarta Sans, system-ui, sans-serif';
-      ctx.fillText(document.getElementById('res-month').textContent, 90, 665);
-
-      ctx.fillStyle = '#38BDF8';
-      ctx.font = '700 44px Plus Jakarta Sans, system-ui, sans-serif';
-      ctx.fillText(`par mois  —  ${document.getElementById('res-km').textContent} / km  (${document.getElementById('eco-score').textContent})`, 90, 745);
-
-      ctx.fillStyle = '#1E293B';
-      ctx.fillRect(90, 840, 900, 380);
-      ctx.fillStyle = '#FBBF24';
-      ctx.fillRect(90, 840, 10, 380);
-
-      ctx.fillStyle = '#FBBF24';
-      ctx.font = '700 30px Plus Jakarta Sans, system-ui, sans-serif';
-      ctx.fillText('IMPACT SUR MON TEMPS DE TRAVAIL', 145, 925);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 72px Plus Jakarta Sans, system-ui, sans-serif';
-      ctx.fillText(document.getElementById('shock-hours').textContent, 145, 1030);
-
-      ctx.fillStyle = '#CBD5E1';
-      ctx.font = '500 32px Plus Jakarta Sans, system-ui, sans-serif';
-      const subText = document.getElementById('shock-days').textContent;
-      ctx.fillText(subText.slice(0, 48), 145, 1110);
-      ctx.fillText(subText.slice(48), 145, 1155);
-
-      ctx.fillStyle = '#38BDF8';
-      ctx.fillRect(90, 1620, 900, 130);
-      ctx.fillStyle = '#0F172A';
-      ctx.font = '800 38px Plus Jakarta Sans, system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('FAIS LE TEST SUR SIMULATEUR-AUTO.COM', 540, 1700);
-
-      const link = document.createElement('a');
-      link.download = 'bilan-simulateur-auto.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('Carte Story PNG téléchargée !');
-    }
-
-    Promise.all([
-      fetch('prices.json').then(r => r.json()).catch(() => null),
-      fetch('departments.json').then(r => r.json()).catch(() => null),
-      fetch('models.json').then(r => r.json()).catch(() => null)
-    ]).then(([pData, dData, mData]) => {
-      if (pData) {
-        natPrices = pData;
-        activePrices = { ...natPrices };
-        if (pData.updated_at) document.getElementById('update-date').textContent = 'Cours officiels à jour au ' + pData.updated_at;
-      }
-      if (dData) {
-        if (dData.national_top10) nationalTop10Map = dData.national_top10;
-        if (dData.departments) {
-          departmentsMap = dData.departments;
-          const sel = document.getElementById('dept-select');
-          const pending = sel.dataset.pending || 'FR';
-          Object.values(departmentsMap).forEach(d => {
-            const opt = document.createElement('option');
-            opt.value = d.code;
-            opt.textContent = `${d.code} — ${d.name}`;
-            sel.appendChild(opt);
+      // Effet magnétique sur le bouton principal (desktop)
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".magnetic").forEach((btn) => {
+          const xTo = gsap.quickTo(btn, "x", { duration: 0.35, ease: "power3" });
+          const yTo = gsap.quickTo(btn, "y", { duration: 0.35, ease: "power3" });
+          btn.addEventListener("mousemove", (e) => {
+            const r = btn.getBoundingClientRect();
+            xTo((e.clientX - (r.left + r.width / 2)) * 0.22);
+            yTo((e.clientY - (r.top + r.height / 2)) * 0.22);
           });
-          if (departmentsMap[pending]) sel.value = pending;
-        }
+          btn.addEventListener("mouseleave", () => { xTo(0); yTo(0); });
+        });
       }
-      if (Array.isArray(mData) && mData.length) {
-        allModels = mData;
-        document.querySelectorAll('.model-count').forEach(el => el.textContent = mData.length);
-      }
-      renderTop10France();
-      populateDuelSelects();
-      calculate();
-    });
+    }
 
-    ['fuel', 'dept-select', 'finance', 'salary'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => { saveState(); calculate(); });
-      document.getElementById(id).addEventListener('change', () => { saveState(); calculate(); });
+    /* BOOT */
+    document.addEventListener("DOMContentLoaded", async () => {
+      await hydrateExternalData();
+      bindControls();
+      updateUI();
+      updateDuel();
+      updateLoa();
+      updateCarteGrise();
+      updateRadar();
+      initMotion();
     });
-
-    ['cg-cv', 'cg-age', 'cg-energy', 'cg-co2'].forEach(id => {
-      document.getElementById(id).addEventListener('input', calcCarteGrise);
-      document.getElementById(id).addEventListener('change', calcCarteGrise);
-    });
-
-    ['cl-price', 'cl-apport', 'cl-loa-month', 'cl-resale'].forEach(id => {
-      document.getElementById(id).addEventListener('input', calcCashVsLoa);
-    });
-
-    ['det-km', 'det-liters', 'det-diff'].forEach(id => {
-      document.getElementById(id).addEventListener('input', calcDetour);
-    });
-    document.getElementById('top10-fuel').addEventListener('change', renderTop10France);
-
-    document.getElementById('d1-model').addEventListener('change', () => applyDuelModel(1));
-    document.getElementById('d2-model').addEventListener('change', () => applyDuelModel(2));
-    ['d1-buy', 'd1-fuel', 'd1-conso', 'd1-fixed', 'd2-buy', 'd2-fuel', 'd2-conso', 'd2-fixed'].forEach(id => {
-      document.getElementById(id).addEventListener('input', renderDuel8Years);
-      document.getElementById(id).addEventListener('change', renderDuel8Years);
-    });
-
-    loadState();
-    populateDuelSelects();
-    calculate();
   </script>
 </body>
 </html>
