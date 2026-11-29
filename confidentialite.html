@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confidentialité & Cookies | SIMULATEUR—AUTO.COM</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#07090E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #07090E; --card-top: rgba(19, 26, 40, 0.88); --card-bot: rgba(10, 14, 23, 0.96);
+      --line: rgba(212, 180, 131, 0.16); --line-subtle: rgba(255, 255, 255, 0.065);
+      --text: #F3F1EC; --muted: #8E99AC; --accent: #D4B483; --accent-bright: #F2E4CC;
+      --orb-1: rgba(212, 180, 131, 0.08); --orb-2: rgba(127, 166, 201, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(60vw 40vh at 85% 8%, var(--orb-1), transparent 65%),
+        radial-gradient(50vw 45vh at 10% 80%, var(--orb-2), transparent 68%),
+        var(--bg);
+      color: var(--text); font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.72; padding: 48px 20px 84px; min-height: 100vh; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .back {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--muted);
+      text-decoration: none; font-family: "JetBrains Mono", monospace; font-size: 0.76rem;
+      margin-bottom: 34px; border: 1px solid var(--line); background: rgba(13, 17, 26, 0.7);
+      padding: 9px 16px; border-radius: 999px; transition: all 0.2s ease;
+    }
+    .back:hover { color: var(--accent-bright); border-color: var(--accent); }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 5vw, 3.2rem); letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 30px; }
+    .serif-accent { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--accent-bright); font-size: 1.08em; }
+    .block {
+      background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+      border: 1px solid var(--line-subtle); border-radius: 20px; padding: 26px 28px; margin-bottom: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.12rem; margin-bottom: 10px; color: var(--accent-bright); }
+    p, li { color: var(--muted); font-size: 0.93rem; margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 10px; }
+    p:last-child, ul:last-child { margin-bottom: 0; }
+    strong { color: var(--text); font-weight: 600; }
+    code { font-family: "JetBrains Mono", monospace; font-size: 0.84em; color: var(--accent-bright); background: rgba(212, 180, 131, 0.12); padding: 2px 6px; border-radius: 5px; }
+    a.inline { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+    a.inline:hover { color: var(--accent-bright); border-color: var(--accent-bright); }
+    .foot { margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--line-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a href="./index.html" class="back">← Retour au simulateur</a>
+    <div class="kicker">Protection des Données · RGPD</div>
+    <h1>Confidentialité <span class="serif-accent">& Cookies</span></h1>
+
+    <section class="block">
+      <h2>1. Traitement 100 % local des simulations</h2>
+      <p><strong>simulateur-auto.com</strong> (édité par Ewan Draye) ne demande aucune création de compte, ni nom, ni email, ni numéro de téléphone pour utiliser ses outils.</p>
+      <p>Les informations manipulées dans le simulateur (kilométrage, salaire net, modèle de véhicule, mensualités LOA) sont calculées exclusivement dans votre navigateur et ne sont jamais envoyées ni stockées sur un serveur.</p>
+    </section>
+
+    <section class="block">
+      <h2>2. Préférences enregistrées sur votre appareil</h2>
+      <p>Le site utilise uniquement le stockage local (<code>localStorage</code>) et un cookie technique de traduction pour mémoriser :</p>
+      <ul>
+        <li>Votre devise d'affichage choisie (EUR, USD, GBP, etc.) ;</li>
+        <li>Votre langue d'interface sélectionnée.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>3. Publicités Google AdSense & Cookies tiers</h2>
+      <p>Ce site utilise <strong>Google AdSense</strong> (Google Ireland Limited). Google et ses partenaires utilisent des cookies pour diffuser des annonces pertinentes en fonction de vos visites antérieures.</p>
+      <p>En Europe (EEE/UK), votre consentement est recueilli via une fenêtre de gestion du consentement (CMP certifiée Google) avant tout dépôt de cookie publicitaire non essentiel. Vous pouvez gérer vos préférences à tout moment sur <a class="inline" href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> ou <a class="inline" href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</p>
+    </section>
+
+    <section class="block">
+      <h2>4. Liens affiliés Amazon</h2>
+      <p>Les liens matériel renvoient vers Amazon.fr dans le cadre du Programme Partenaires Amazon EU. En cliquant sur ces liens externes, Amazon peut déposer ses propres cookies conformément à sa propre politique de confidentialité.</p>
+    </section>
+
+    <section class="block">
+      <h2>5. Journaux techniques & Vos droits RGPD</h2>
+      <p>L'infrastructure Cloudflare Pages peut traiter temporairement des données techniques de connexion (adresse IP, type de navigateur) à des fins strictes de sécurité et de protection contre les attaques DDoS.</p>
+      <p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification, d'opposition et d'effacement en écrivant à : <a class="inline" href="mailto:ewandraye8@gmail.com"><strong>ewandraye8@gmail.com</strong></a>. Vous pouvez également saisir la CNIL (<a class="inline" href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).</p>
+    </section>
+
+    <div class="foot">
+      <span>Dernière mise à jour : Novembre 2026 · Ewan Draye</span>
+      <a href="./mentions-legales.html" class="inline">Mentions légales →</a>
+    </div>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = document.documentElement, tl = gsap.timeline({ repeat: -1 });
+      [
+        { "--bg": "#050B08", "--accent": "#D6B87C", "--accent-bright": "#F0E0B9", "--orb-1": "rgba(214,184,124,0.09)", "--orb-2": "rgba(38,122,86,0.12)" },
+        { "--bg": "#060811", "--accent": "#9AB8D9", "--accent-bright": "#DFECFA", "--orb-1": "rgba(154,184,217,0.1)", "--orb-2": "rgba(92,118,204,0.11)" },
+        { "--bg": "#0C070B", "--accent": "#D89C8A", "--accent-bright": "#F4D9D0", "--orb-1": "rgba(216,156,138,0.1)", "--orb-2": "rgba(148,88,132,0.1)" },
+        { "--bg": "#07090E", "--accent": "#D4B483", "--accent-bright": "#F2E4CC", "--orb-1": "rgba(212,180,131,0.08)", "--orb-2": "rgba(127,166,201,0.07)" }
+      ].forEach(v => tl.to(r, { ...v, duration: 7, ease: "sine.inOut" }));
+    });
+  </script>
+</body>
+</html>
